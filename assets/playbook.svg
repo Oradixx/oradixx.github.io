@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350" fill="none">
+  <defs>
+    <pattern id="field" width="560" height="96" patternUnits="userSpaceOnUse">
+      <path d="M0 1H560" stroke="#fff" opacity=".55"/>
+      <path d="M15 0v96M545 0v96M217 0v96M343 0v96" stroke="#fff" stroke-dasharray="1 18.2" stroke-width="12" opacity=".52"/>
+      <path d="M0 48h560" stroke="#fff" opacity=".25"/>
+    </pattern>
+    <g id="x" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="m-7-7 14 14m0-14-14 14"/></g>
+    <circle id="o" r="10" stroke="#fff" stroke-width="3.5"/>
+    <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10l2-5z" fill="#dbff57"/></marker>
+  </defs>
+  <path fill="#183be0" d="M0 0h560v350H0z"/>
+  <g transform="translate(-8 4) rotate(-12 280 175) scale(1.09)">
+    <path d="M-50-80H580V410H-50z" fill="url(#field)"/>
+    <g fill="#fff" opacity=".65" font-family="monospace" font-size="32" font-weight="bold" text-anchor="middle">
+      <text transform="translate(46 96) rotate(90)">30</text><text transform="translate(46 192) rotate(90)">20</text>
+      <text transform="translate(466 192) rotate(-90)">20</text><text transform="translate(466 288) rotate(-90)">10</text>
+    </g>
+    <path stroke="#fff" stroke-dasharray="5 6" d="M0 173H560"/>
+    <use href="#x" x="202" y="146"/><use href="#x" x="256" y="146"/><use href="#x" x="301" y="146"/><use href="#x" x="361" y="147"/>
+    <use href="#x" x="159" y="76"/><use href="#x" x="261" y="59"/><use href="#x" x="322" y="75"/>
+    <use href="#o" x="175" y="198"/><use href="#o" x="212" y="198"/><use href="#o" x="249" y="198"/><use href="#o" x="286" y="198"/><use href="#o" x="323" y="198"/>
+    <use href="#o" x="250" y="265"/><use href="#o" x="206" y="286"/><use href="#o" x="118" y="220"/><use href="#o" x="432" y="221"/>
+    <g stroke="#dbff57" stroke-width="3.6" marker-end="url(#head)">
+      <path d="M360 188Q370 136 391 126L451 62"/>
+      <path d="M118 204V129L77 79"/>
+      <path d="M433 205V157L490 103"/>
+    </g>
+    <circle cx="360" cy="198" r="11" fill="#dbff57"/>
+    <circle cx="360" cy="198" r="19" stroke="#dbff57" stroke-width="1.5"/>
+    <path stroke="#fff" stroke-width="2.5" stroke-dasharray="5 6" d="M373 153q51 86-102 111"/>
+  </g>
+</svg>

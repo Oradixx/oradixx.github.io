@@ -1,23 +1,39 @@
-# oradixx.github.io
+# Clément Vurpillot
 
-Source of my portfolio, served by GitHub Pages at **https://oradixx.github.io**.
+[Portfolio en français et en anglais](https://oradixx.github.io/). GitHub Pages sert directement les fichiers de la branche `main`, avec `.nojekyll`. Aucun build ni service distant n’est nécessaire pour la page d’accueil.
 
-Three versions of the same content:
+## Développement
 
-- `index.html`: the simple version (text and figures), no build step. On a first visit it offers the choice between the three.
-- `interactive.html`: the interactive version (animated name, draggable stickers, charts to play with), no build step either.
-- `react/`: the React version, a small app rather than a page: guess my results, earn stickers, sort the projects table, switch between four styles. Its source is in `react-src/` (Vite, React, Tailwind CSS, Motion, Plonk, Stick It Up); `react/` is the committed build, so GitHub Pages serves it as is.
-
-The forecast data lives in `index.html`; the two other versions read it from there. The choice of version is remembered in `localStorage` (`version`); `/?v=simple` always opens the simple one.
-
-`react-night-src/` and `react-night/` are an archive of the first React version (a dark scrolling page), still reachable at `/react-night/` but not linked or kept up to date. See `react-night-src/README.md`.
-
-## Rebuilding the React version
-
-```bash
-cd react-src && npm install && npm run build
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-This rewrites `react/`. Commit the result together with the source change: a GitHub Actions check (`.github/workflows/react-build.yml`) fails when `react/` does not match `react-src/`.
+Ouvrir [la page locale](http://127.0.0.1:8000/). Le navigateur charge les modules JavaScript par HTTP.
 
-When a fact changes (a project, a number, a date), update it in the three versions: `index.html`, `interactive.html` and `react-src/src/data.ts`. `CLAUDE.md` lists the details and conventions. The React version is built on [Plonk](https://plonk-ui.vercel.app) and [Stick It Up](https://stickitupx.vercel.app), with pieces adapted from the Ruixen UI and Watermelon UI registries in `react-src/src/components/`.
+- [index.html](index.html) contient le profil, la sélection de projets, le schéma de la Software Factory et les coordonnées.
+- [assets/projects.js](assets/projects.js) contient les descriptions bilingues, les catégories, les technologies et les liens des 21 projets publics recensés le 19 décembre 2026, dont Chip Advisor.
+- [assets/site.js](assets/site.js) gère la langue, le catalogue, la navigation et la visualisation des mesures et prévisions horaires de France Grid Forecast du 11 au 24 octobre 2026. La langue choisie est mémorisée dans le navigateur.
+- [assets/site.css](assets/site.css) définit la mise en page. Les polices Manrope et IBM Plex Mono sont servies localement, avec leurs licences dans [assets/fonts](assets/fonts/).
+
+## Marée et les six styles
+
+[Marée](showcase/) propose une seconde lecture du portfolio, en français et en anglais. La vague en Canvas suit les 336 mesures horaires du 11 au 24 octobre 2026. Le bouton de lecture et le curseur permettent de parcourir les données historiques. La galerie reprend [les projets publics](assets/projects.js). Le schéma de la Software Factory présente les appareils et trois scénarios de démonstration, sans connexion aux machines.
+
+[Le ruban de styles](assets/style-strip.js) reste en haut des six versions. Le bouton ↻ passe à la suivante sans déplacer le pointeur. Le ruban conserve sa position et son état replié dans l’onglet. Survoler une vignette pour prévisualiser sa palette ou appuyer sur `T` puis utiliser les flèches ou `[` et `]`. Valider avec Entrée et replier avec Échap ou le bouton Styles. Le composant utilise le Shadow DOM et résout les liens depuis son propre script.
+
+Les deux pages récentes partagent la préférence de langue `portfolio-language`. Marée charge localement Bricolage Grotesque ([licence](showcase/assets/bricolage-license.txt)), Manrope et IBM Plex Mono.
+
+## Archives
+
+Les quatre versions antérieures sont accessibles depuis le ruban et le pied de page de la version éditoriale. Leurs contenus sont historiques.
+
+| Version | Page | Sources |
+| --- | --- | --- |
+| Simple | [archive/simple.html](archive/simple.html) | HTML autonome |
+| Interactive | [interactive.html](interactive.html) | HTML autonome |
+| React | [react/](react/) | [react-src/](react-src/) |
+| React Night | [react-night/](react-night/) | [react-night-src/](react-night-src/) |
+
+L’ancienne adresse `/?v=simple` ouvre la version simple. Les archives lisent le même jeu de données historique, conservé dans le bloc `#fgfData` de la page principale et dans la copie autonome Simple. Le [CV](Clement_Vurpillot_CV.pdf) reste à la racine.
+
+Les builds React sont déjà versionnés. Voir [CLAUDE.md](CLAUDE.md) pour les vérifications et les contraintes de compatibilité.

@@ -289,7 +289,7 @@ function Skills({ onOpen, go, award }: { onOpen: (id: string) => void; go: (t: T
           </div>
         ))}
       </div>
-      <Card className="self-start lg:sticky lg:top-6" title={sel.length ? `Built with ${sel.join(" + ")}` : "Nothing selected"} actions={sel.length ? <Button size="sm" variant="ghost" onPress={() => setSel([])}>Clear</Button> : undefined}>
+      <Card className="self-start lg:sticky lg:top-[calc(var(--strip-height,0px)+24px)]" title={sel.length ? `Built with ${sel.join(" + ")}` : "Nothing selected"} actions={sel.length ? <Button size="sm" variant="ghost" onPress={() => setSel([])}>Clear</Button> : undefined}>
         <div aria-live="polite">
           {!sel.length ? <p className="m-0 text-dim">Select a skill on the left.</p>
             : !hits.length ? <p className="m-0">No single project used all of these together. Remove one to widen the search.</p>

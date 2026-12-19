@@ -78,7 +78,7 @@ function Proof() {
   const p = proofs[i];
   return (
     <section ref={ref} aria-label="Key results" style={{ height: `${proofs.length * 85}vh` }} className="relative border-y border-line bg-surface">
-      <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
+      <div className="sticky top-[var(--strip-height,0px)] flex h-[calc(100svh-var(--strip-height,0px))] items-center overflow-hidden">
         <div className={cn(wrap, "grid items-center gap-8 md:grid-cols-[1fr_minmax(0,24rem)]")}>
           <AnimatePresence mode="wait">
             <motion.p key={p.value} className="num m-0 font-display text-[clamp(6rem,24vw,21rem)] leading-[0.8] text-amber"
@@ -201,7 +201,7 @@ function ProjectSheet({ project, fgf, onClose }: { project: Project; fgf: Fgf | 
     return () => { document.body.style.overflow = prev; };
   }, []);
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center p-3 sm:p-6">
+    <div className="fixed inset-x-0 bottom-0 top-[var(--strip-height,0px)] z-50 grid place-items-center p-3 sm:p-6">
       <motion.div className="absolute inset-0 bg-black/60 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
       <motion.article layoutId={`card-${project.id}`} role="dialog" aria-modal="true" aria-label={project.name}
         className="relative max-h-full w-full max-w-4xl overflow-y-auto rounded-3xl border border-line bg-surface p-6 sm:p-10">
@@ -385,7 +385,7 @@ function Palette({ onClose, onOpen }: { onClose: () => void; onOpen: (id: string
   const found = all.filter((c) => (c.label + " " + c.hint).toLowerCase().includes(q.trim().toLowerCase()));
   const pick = (c?: Cmd) => { if (!c) return; onClose(); c.run(); };
   return (
-    <div className="fixed inset-0 z-[60] flex items-start justify-center p-4 pt-[14vh]">
+    <div className="fixed inset-x-0 bottom-0 top-[var(--strip-height,0px)] z-[60] flex items-start justify-center p-4 pt-[14vh]">
       <motion.div className="absolute inset-0 bg-black/60 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
       <motion.div role="dialog" aria-modal="true" aria-label="Search this page" initial={{ opacity: 0, y: -16, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -16, scale: 0.97 }} transition={{ type: "spring", stiffness: 420, damping: 30 }}
         className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl shadow-black/40">
@@ -439,8 +439,8 @@ export default function App() {
 
   return (
     <LayoutGroup>
-      <a href="#experience" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[70] focus:rounded focus:bg-surface focus:px-3 focus:py-1">Skip to content</a>
-      <motion.div className="fixed inset-x-0 top-0 z-40 h-[3px] origin-left bg-amber" style={{ scaleX: progress }} aria-hidden="true" />
+      <a href="#experience" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-[calc(var(--strip-height,0px)+12px)] focus:z-[70] focus:rounded focus:bg-surface focus:px-3 focus:py-1">Skip to content</a>
+      <motion.div className="fixed inset-x-0 top-[var(--strip-height,0px)] z-40 h-[3px] origin-left bg-amber" style={{ scaleX: progress }} aria-hidden="true" />
       <Hero fgf={fgf} />
       <main>
         <Proof />

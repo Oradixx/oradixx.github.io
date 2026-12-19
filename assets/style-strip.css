@@ -1,0 +1,39 @@
+/* Only page geometry and cross-document navigation live outside the shadow. */
+:root {
+  scrollbar-gutter: stable;
+  --strip-height: 0px;
+  scroll-padding-top: calc(var(--strip-height) + var(--strip-offset, 20px));
+}
+@media screen {
+  :root:has(style-strip:defined) {
+    --strip-height: 56px;
+  }
+  :root:has(style-strip[collapsed]) {
+    --strip-height: 36px;
+  }
+}
+
+/* Leave the selector clickable during the fade. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  :root {
+    view-transition-name: none;
+  }
+  body > :is(main, #root) {
+    view-transition-name: portfolio;
+  }
+  ::view-transition {
+    pointer-events: none;
+  }
+  ::view-transition-group(portfolio) {
+    animation: none;
+  }
+  ::view-transition-old(portfolio),
+  ::view-transition-new(portfolio) {
+    animation-duration: 150ms;
+    object-fit: none;
+    object-position: top left;
+  }
+}

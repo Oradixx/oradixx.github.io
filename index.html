@@ -1,1308 +1,275 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clément Vurpillot, data and AI engineering student</title>
-<meta name="description" content="Final-year data and AI engineering student at ESILV, Paris. Looking for a 6-month internship or VIE from February 2027. Projects with their code and measured results.">
-<meta property="og:title" content="Clément Vurpillot, data and AI engineering student">
-<meta property="og:description" content="Looking for a 6-month internship or VIE from February 2027. Projects with their code and measured results.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://oradixx.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c1b19'/%3E%3Cpath d='M5 21 L11 15 L16 18 L22 9 L27 12' fill='none' stroke='%23e8692e' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&amp;family=Source+Serif+4:wght@400;600&amp;display=swap" rel="stylesheet">
-<script>
-  // three versions of this portfolio: this simple one, interactive.html and react/. A visitor who
-  // chose another one earlier is sent back to it, unless they asked for this one with ?v=simple
-  try {
-    const chosen = localStorage.getItem("version");
-    if (new URLSearchParams(location.search).get("v") === "simple") localStorage.setItem("version", "simple");
-    else if (!location.hash && chosen === "interactive") location.replace("interactive.html");
-    else if (!location.hash && chosen === "react") location.replace("react/");
-  } catch (e) {}
-  // apply a theme chosen earlier on this browser before the first paint
-  try {
-    const saved = localStorage.getItem("theme");
-    if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
-  } catch (e) {}
-  document.documentElement.classList.add("js");
-</script>
-<style>
-  :root {
-    --bg: #f4f5f6;
-    --surface: #ffffff;
-    --ink: #1c1b19;
-    --ink-2: #3b3a36;
-    --muted: #66635c;
-    --line: #e3e5e8;
-    --line-2: #cdd1d6;
-    --mine: #c2410c;
-    --mine-wash: rgba(194, 65, 12, .09);
-    --ref: #2b6cb0;
-    --base: #8f8a80;
-    --hl: #fde68a;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 28px rgba(0, 0, 0, .06);
-    --shadow-lg: 0 24px 80px rgba(0, 0, 0, .25);
-    --scrim: rgba(20, 20, 18, .5);
-    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-    --sans: "Source Sans 3", "Source Sans fallback", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #141412;
-      --surface: #1c1b19;
-      --ink: #ece9e2;
-      --ink-2: #cfcbc2;
-      --muted: #a29e95;
-      --line: #2d2b27;
-      --line-2: #3d3b36;
-      --mine: #e8692e;
-      --mine-wash: rgba(232, 105, 46, .12);
-      --ref: #3b8fd9;
-      --base: #7f7b72;
-      --hl: rgba(250, 204, 21, .26);
-      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 28px rgba(0, 0, 0, .35);
-      color-scheme: dark;
+  <meta charset="utf-8">
+  <link rel="expect" href="#main" blocking="render">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clément Vurpillot — Data &amp; IA</title>
+  <meta name="description" content="Élève-ingénieur Data et IA à l’ESILV. Projets, expériences et Software Factory. Stage de fin d’études chez Aubay (Data Quality Challenge, fév. – août 2027).">
+  <meta property="og:title" content="Clément Vurpillot — Data &amp; IA">
+  <meta property="og:description" content="Élève-ingénieur Data et IA à l’ESILV. Projets, expériences et Software Factory. Stage de fin d’études chez Aubay (Data Quality Challenge, fév. – août 2027).">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://oradixx.github.io/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script>
+    if (new URLSearchParams(location.search).get("v") === "simple") {
+      location.replace("archive/simple.html" + location.hash);
     }
-  }
-  :root[data-theme="dark"] {
-    --bg: #141412;
-    --surface: #1c1b19;
-    --ink: #ece9e2;
-    --ink-2: #cfcbc2;
-    --muted: #a29e95;
-    --line: #2d2b27;
-    --line-2: #3d3b36;
-    --mine: #e8692e;
-    --mine-wash: rgba(232, 105, 46, .12);
-    --ref: #3b8fd9;
-    --base: #7f7b72;
-    --hl: rgba(250, 204, 21, .26);
-    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 28px rgba(0, 0, 0, .35);
-    color-scheme: dark;
-  }
-
-  /* fallback with Source Sans 3's metrics, so the web font swaps in without moving the text */
-  @font-face { font-family: "Source Sans fallback"; src: local("Arial"), local("Liberation Sans"), local("Helvetica"); size-adjust: 92%; ascent-override: 106%; descent-override: 41%; line-gap-override: 0%; }
-  * { box-sizing: border-box; }
-  ::selection { background: var(--hl); color: var(--ink); }
-  html { accent-color: var(--mine); scrollbar-color: var(--line-2) var(--bg); }
-  html { scroll-padding-top: 72px; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.125rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
-  @media (max-width: 640px) { body { font-size: 1.0625rem; } .wrap { padding: 0 16px; } }
-
-  a { color: inherit; text-decoration-color: var(--line-2); text-decoration-thickness: 1px; text-underline-offset: .2em; }
-  a:hover { text-decoration-color: var(--mine); }
-  a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--mine); outline-offset: 2px; border-radius: 4px; }
-  .skip { position: absolute; left: -9999px; }
-  .skip:focus { left: 16px; top: 8px; z-index: 30; padding: 6px 10px; background: var(--surface); }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-  h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; color: var(--ink); }
-  h2 { font-size: clamp(2rem, 3.8vw, 2.75rem); line-height: 1.1; margin: 0 0 28px; letter-spacing: -.015em; text-wrap: balance; }
-  h3 { font-size: 1.438rem; line-height: 1.25; margin: 0; text-wrap: balance; }
-  p, li, dd { text-wrap: pretty; }
-  p { margin: 0 0 12px; }
-  ul { margin: 0 0 12px; padding-left: 1.2em; }
-  li { margin: 6px 0; }
-  code { font-size: .92em; }
-  /* key results are marked like a highlighter pen, at most two per block */
-  .fig-num, .bars .num, .dots .num, .legend .val, .wf-legend b, .tip .tr b { font-family: var(--serif); font-variant-numeric: tabular-nums lining-nums; font-weight: 600; }
-  .fig-num { color: var(--ink); }
-  mark { color: inherit; background: linear-gradient(transparent 58%, var(--hl) 58%); padding: 0 .08em; }
-
-  /* ---------- header: the link of the section in view is underlined ---------- */
-  header.top { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
-  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; }
-  .home { font-family: var(--serif); font-weight: 600; font-size: 1.125rem; text-decoration: none; white-space: nowrap; }
-  nav ul { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
-  nav li { margin: 0; }
-  nav a { display: block; padding: 6px 10px; border-radius: 8px; font-size: 0.9375rem; color: var(--muted); text-decoration: none; }
-  nav a:hover { color: var(--ink); background: var(--line); }
-  nav a[aria-current="true"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--mine); border-radius: 8px 8px 0 0; }
-  .theme-btn { font: inherit; font-size: 0.875rem; color: var(--ink); cursor: pointer; background: var(--surface); border: 1px solid var(--line-2); border-radius: 8px; padding: 4px 10px; margin-left: 6px; }
-  @media (max-width: 860px) { nav li.wide { display: none; } }
-
-  /* ---------- first visit: choose a version ---------- */
-  #pick { width: min(1000px, calc(100vw - 32px)); }
-  .pick-lead { color: var(--ink-2); margin: 0 0 18px; max-width: 56ch; }
-  .picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .pick { display: flex; flex-direction: column; font: inherit; text-align: left; color: var(--ink); text-decoration: none; cursor: pointer; padding: 0 0 16px; background: var(--bg); border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden; transition: border-color .15s, box-shadow .15s, transform .15s; }
-  .pick:hover { border-color: var(--ink-2); box-shadow: var(--shadow); transform: translateY(-2px); }
-  .pick svg { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line-2); }
-  .pick b { font-family: var(--serif); font-size: 1.375rem; padding: 14px 16px 2px; }
-  .pick span { font-size: 0.9375rem; line-height: 1.5; color: var(--ink-2); padding: 0 16px; }
-  .pick-fine { color: var(--muted); font-size: 0.875rem; margin: 16px 0 0; }
-  @media (max-width: 760px) { .picks { grid-template-columns: 1fr; gap: 10px; } .pick svg { display: none; } .pick { padding-bottom: 12px; } }
-  @media (prefers-reduced-motion: reduce) { .pick { transition: none; } .pick:hover { transform: none; } }
-  @media (max-width: 560px) { .home { display: none; } .top .wrap { justify-content: flex-end; } nav a { padding: 6px 7px; } }
-
-  /* ---------- hero ---------- */
-  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; padding-top: 64px; padding-bottom: 32px; }
-  .hero h1 { font-size: clamp(2.625rem, 5.4vw, 4.25rem); line-height: 1.02; letter-spacing: -.02em; margin: 0 0 22px; }
-  .hero .role { font-size: 1.25rem; line-height: 1.45; color: var(--ink-2); margin-bottom: 10px; }
-  .status { margin: 0 0 18px; color: var(--ink-2); font-size: 1rem; }
-  .status strong { color: var(--ink); font-weight: 600; }
-  .hero .role { margin-bottom: 26px; }
-  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
-  .facts { list-style: none; padding: 0; margin: 0 0 24px; }
-  .facts li { margin: 0 0 6px; color: var(--ink-2); }
-  .links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 16px 0 0; font-size: 0.9375rem; }
-  .links a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; }
-  .links svg { width: 15px; height: 15px; flex: none; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--surface); text-decoration: none; font-weight: 500; font-size: 0.9375rem; transition: border-color .15s, box-shadow .15s; }
-  .btn:hover { border-color: var(--ink-2); box-shadow: var(--shadow); }
-  .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .btn svg { width: 16px; height: 16px; flex: none; }
-  button.btn { font: inherit; font-weight: 500; font-size: 0.9375rem; color: var(--ink); cursor: pointer; }
-
-  /* ---------- the 60-second summary ---------- */
-  dialog { width: min(680px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid var(--line-2); border-radius: 16px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg); }
-  dialog::backdrop { background: var(--scrim); }
-  dialog[open] { animation: dlg-in .22s ease-out; }
-  @keyframes dlg-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-  .dlg { padding: 24px 28px 26px; }
-  .dlg-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
-  .dlg-head h2 { font-size: 1.875rem; margin: 0; }
-  .dlg-close { font: inherit; font-size: 0.875rem; color: var(--muted); background: none; border: 1px solid var(--line-2); border-radius: 8px; padding: 3px 10px; cursor: pointer; }
-  .tldr { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px 18px; margin: 0 0 20px; font-size: 0.9688rem; line-height: 1.55; }
-  .tldr dt { color: var(--muted); font-size: 0.875rem; padding-top: 1px; }
-  .tldr dd { margin: 0; }
-  .tldr ul { margin: 0; padding-left: 1.1em; }
-  .tldr li { margin: 0 0 4px; }
-  @media (max-width: 560px) { .dlg { padding: 18px 16px 20px; } .tldr { grid-template-columns: 1fr; gap: 2px; } .tldr dd { margin-bottom: 10px; } }
-  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 40px; } }
-
-  /* ---------- cards and figures ---------- */
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
-  figure { margin: 0; }
-  .fig { padding: 16px 0 0; border-top: 1px solid var(--ink-2); position: relative; }
-  .fig-title { font-weight: 600; font-size: 1rem; margin: 0 0 2px; }
-  .fig-title.mt { margin-top: 24px; }
-  @media (min-width: 1101px) { .fig-cols .fig-title.mt { margin-top: 0; } }
-  .fig-sub { color: var(--muted); font-size: 0.8125rem; line-height: 1.5; margin: 0 0 14px; max-width: 62ch; }
-  .fig-note { color: var(--muted); font-size: 0.8125rem; margin: 12px 0 0; max-width: 62ch; }
-
-  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 10px; }
-  .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; }
-  .seg button, .legend button {
-    font: inherit; font-size: 0.8125rem; cursor: pointer; color: var(--muted); background: transparent;
-    border: 1px solid var(--line-2); border-radius: 999px; padding: 3px 10px; transition: background-color .15s, color .15s;
-  }
-  .seg button[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
-  .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 6px; font-size: 0.8125rem; }
-  .legend button { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); }
-  .legend button[aria-pressed="false"] { color: var(--muted); border-style: dashed; }
-  .legend button[aria-pressed="false"] .key { opacity: .3; }
-  .legend .val { font-variant-numeric: tabular-nums; font-weight: 600; }
-  .legend .item { display: inline-flex; align-items: center; gap: 7px; }
-  .key { display: inline-block; width: 16px; height: 0; border-top: 2px solid; flex: none; }
-  .key.k-a { border-color: var(--ink); }
-  .key.k-m { border-color: var(--mine); }
-  .key.k-r { border-color: var(--ref); }
-  .key.k-n { border-color: var(--base); border-top-style: dashed; }
-  .key.box { height: 10px; width: 10px; border: 0; border-radius: 2px; background: var(--mine); }
-  .key.box.off { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line-2); }
-
-  .plot { position: relative; outline-offset: 4px; }
-  #fgfPlot { min-height: 300px; }
-  @media (max-width: 600px) { #fgfPlot { min-height: 230px; } }
-  .plot svg { display: block; width: 100%; overflow: visible; touch-action: pan-y; }
-  .gridl { stroke: var(--line); stroke-width: 1; }
-  .axis { fill: var(--muted); font: 0.75rem var(--sans); }
-  .s { fill: none; stroke-linejoin: round; stroke-linecap: round; }
-  .s-a { stroke: var(--ink); stroke-width: 2; }
-  .s-m { stroke: var(--mine); stroke-width: 2; }
-  .s-r { stroke: var(--ref); stroke-width: 1.6; }
-  .s-n { stroke: var(--base); stroke-width: 1.6; stroke-dasharray: 4 3; }
-  .cross { stroke: var(--line-2); stroke-width: 1; }
-  .hdot { stroke: var(--surface); stroke-width: 2; }
-  .f-a { fill: var(--ink); } .f-m { fill: var(--mine); } .f-r { fill: var(--ref); } .f-n { fill: var(--base); }
-  .gap-label { fill: var(--muted); font: italic 0.6875rem var(--sans); }
-  .tip {
-    position: absolute; z-index: 5; pointer-events: none; min-width: 150px; padding: 8px 10px;
-    background: var(--surface); border: 1px solid var(--line-2); border-radius: 8px; box-shadow: var(--shadow);
-    font-size: 0.8125rem; line-height: 1.45; opacity: 0; transition: opacity .1s;
-  }
-  .tip.on { opacity: 1; }
-  .tip .t { color: var(--muted); margin-bottom: 4px; }
-  .tip .tr { display: flex; align-items: center; gap: 8px; }
-  .tip .tr b { font-variant-numeric: tabular-nums; }
-  .tip .tr span:last-child { color: var(--muted); }
-
-  details.table { margin-top: 10px; font-size: 0.875rem; }
-  details.table summary { cursor: pointer; color: var(--muted); }
-  details.table table { border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; width: 100%; }
-  details.table th, details.table td { text-align: right; padding: 3px 8px; border-bottom: 1px solid var(--line); }
-  details.table th:first-child, details.table td:first-child { text-align: left; }
-  .tbl-scroll { max-height: 260px; overflow: auto; }
-
-  /* ---------- timeline ---------- */
-  .tl { padding-top: 16px; }
-  .tl-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 20px; row-gap: 10px; align-items: center; padding-top: 14px; }
-  .tl-label { font-size: 0.875rem; line-height: 1.3; }
-  .tl-label a { text-decoration: none; }
-  .tl-label a:hover { text-decoration: underline; text-decoration-color: var(--mine); }
-  .tl-label small { display: block; color: var(--muted); font-size: 0.8125rem; }
-  .tl-track { position: relative; height: 14px; border-radius: 7px; background: var(--line); }
-  .tl-seg { position: absolute; top: 0; bottom: 0; border-radius: 7px; background: var(--base); transform-origin: left; }
-  .tl-seg.open { background: var(--mine-wash); border: 2px dashed var(--mine); }
-  .tl-label.open-row a { font-weight: 600; }
-  .tl-axis { position: relative; height: 20px; font-size: 0.75rem; color: var(--muted); }
-  .tl-axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
-  .tl-today { position: absolute; top: -5px; bottom: -5px; width: 0; border-left: 2px solid var(--mine); pointer-events: none; }
-  .tl-axis .tl-now { color: var(--ink); font-weight: 600; top: 18px; }
-  .tl-axis { height: 38px; }
-  @media (max-width: 700px) {
-    .tl-grid { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
-    .tl-track { margin-bottom: 10px; }
-  }
-
-  /* ---------- sections ---------- */
-  section.wrap { padding-top: 88px; padding-bottom: 8px; }
-  .row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: start; padding: 40px 0; border-top: 1px solid var(--line); transition: box-shadow .2s, padding .2s; }
-  .row:first-of-type { border-top: 0; padding-top: 0; }
-  .row.feature { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 56px; padding: 56px 0 64px; }
-  .row.feature .txt h3 { font-size: 1.875rem; line-height: 1.15; margin-bottom: 8px; }
-  .fig-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
-  @media (max-width: 1100px) { .fig-cols { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
-  .row.solo { grid-template-columns: minmax(0, 1fr); }
-  .row.solo .txt { max-width: 720px; }
-  .row .txt h3 { margin-bottom: 4px; }
-  .meta { color: var(--muted); font-size: 0.9375rem; margin: 4px 0 14px; }
-  .stack { color: var(--muted); font-size: 0.9375rem; margin-top: 14px; }
-  .row.hl { background: var(--mine-wash); border-radius: 14px; padding-left: 20px; padding-right: 20px; }
-  .sub-h { margin-top: 32px; }
-  @media (max-width: 900px) { .row { grid-template-columns: 1fr; gap: 24px; } }
-
-  /* CERTAM pipeline, top to bottom */
-  .pipe { display: flex; flex-direction: column; margin: 4px 0 6px; padding: 0; list-style: none; }
-  .pipe li { display: flex; flex-direction: column; margin: 0; }
-  .node { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 9px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--bg); font-size: 0.875rem; line-height: 1.35; }
-  .node span { color: var(--muted); font-size: 0.8125rem; text-align: right; }
-  .pipe li:last-child .node { border-color: var(--ink-2); }
-  .conn { position: relative; width: 2px; height: 22px; margin-left: 28px; background: var(--line-2); }
-  .conn::after { content: ""; position: absolute; left: -4px; bottom: -1px; border: 5px solid transparent; border-top: 6px solid var(--line-2); border-bottom: 0; }
-  .packet { position: absolute; left: -3px; top: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--mine); opacity: 0; }
-  .pipe li:nth-child(2) .packet { --d: .35s; }
-  .pipe li:nth-child(3) .packet { --d: .7s; }
-  .pipe li:nth-child(4) .packet { --d: 1.05s; }
-  .pipe.run .packet { animation: hop .7s linear var(--d, 0s) 4; }
-  @keyframes hop { 0% { top: -4px; opacity: 1; } 90% { opacity: 1; } 100% { top: calc(100% - 4px); opacity: 0; } }
-  .replay { font: inherit; font-size: 0.8125rem; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: .2em; }
-
-  /* horizontal bars */
-  .bars { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 8px 12px; align-items: center; font-size: 0.875rem; }
-  .bars .lab { color: var(--ink-2); }
-  .bars .trk { height: 14px; position: relative; }
-  .bars .bar { position: absolute; left: 0; top: 0; bottom: 0; min-width: 3px; border-radius: 0 4px 4px 0; transform-origin: left; }
-  .bars .bar.b-base { background: var(--base); width: 100%; }
-  .bars .bar.b-mine { background: var(--mine); --d: .5s; }
-  .bars .w-certam { width: .28%; }
-  .bars .w-trip { width: .78%; }
-  .bars .num { font-variant-numeric: tabular-nums; font-weight: 600; }
-  @media (max-width: 480px) { .bars { grid-template-columns: minmax(0, 1fr) max-content; } .bars .lab { grid-column: 1 / -1; margin-bottom: -6px; } }
-
-  /* dot plots */
-  .dots { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr) max-content; gap: 6px 14px; align-items: center; font-size: 0.875rem; }
-  .dots .lab { line-height: 1.3; }
-  .dots .trk { position: relative; height: 26px; }
-  .dots .trk::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line); }
-  .dots .dot { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid var(--surface); }
-  .dots .dot.d-m { background: var(--mine); } .dots .dot.d-r { background: var(--ref); } .dots .dot.d-n { background: var(--base); }
-  .dots .link { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: var(--line-2); transform-origin: left; }
-  .dots .num { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
-  .dots .ax { position: relative; height: 18px; font-size: 0.75rem; color: var(--muted); }
-  .dots .ax span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
-  @media (max-width: 560px) {
-    .dots { grid-template-columns: minmax(0, 1fr) max-content; }
-    .dots .lab { grid-column: 1 / -1; margin-bottom: -8px; }
-    .dots .fill { display: none; }
-  }
-
-  .wf-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 0.875rem; }
-  .wf-legend span { display: inline-flex; align-items: center; gap: 7px; }
-
-  /* architecture diagram */
-  .arch { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-size: 0.8125rem; line-height: 1.35; }
-  .arch .n { position: relative; padding: 9px 10px; border: 1px solid var(--line-2); border-radius: 6px; text-align: center; }
-  .arch .n b { display: block; font-size: 0.875rem; }
-  .arch .n span { color: var(--muted); }
-  .arch .wide { grid-column: 1 / -1; justify-self: center; min-width: 60%; }
-  .arch .mine-n { border: 1.5px solid var(--mine); background: var(--mine-wash); }
-  .arch .net { border: 1.5px dashed var(--mine); border-radius: 12px; padding: 16px 10px 10px; display: grid; gap: 16px; position: relative; }
-  .arch .net > em { position: absolute; top: -10px; left: 10px; font-style: normal; font-size: 0.75rem; color: var(--ink-2); background: var(--bg); padding: 0 5px; }
-  .arch .down::after { content: ""; position: absolute; left: 50%; bottom: -17px; height: 16px; border-left: 1.5px solid var(--line-2); }
-  .arch-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 0.8125rem; color: var(--muted); }
-  .arch-legend span { display: inline-flex; align-items: center; gap: 7px; }
-  .sw { display: inline-block; width: 14px; height: 10px; border-radius: 3px; }
-  .sw.solid { border: 1.5px solid var(--mine); background: var(--mine-wash); }
-  .sw.dash { border: 1.5px dashed var(--mine); }
-
-  /* data models (MovieLens) */
-  .models { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
-  .mlabel { font-size: 0.875rem; font-weight: 600; margin: 0 0 8px; }
-  .ctables { list-style: none; padding: 0; margin: 0; }
-  .ctables li { margin: 0; padding: 8px 0; border-top: 1px solid var(--line); font-size: 0.8125rem; line-height: 1.35; }
-  .ctables li:first-child { border-top: 0; }
-  .ctables code { display: block; font-weight: 600; font-size: 0.8125rem; }
-  .ctables span { color: var(--muted); }
-  .graph { display: block; width: 100%; height: auto; max-width: 300px; }
-  .graph .gn { fill: var(--bg); stroke: var(--ink-2); stroke-width: 1.5; }
-  .graph text { fill: var(--ink); font: 0.75rem var(--sans); text-anchor: middle; }
-  .graph text.el { fill: var(--muted); font-size: 0.6875rem; }
-  .graph .edge { stroke: var(--base); stroke-width: 1.5; }
-  .js .graph .edge { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s ease .3s; }
-  .js .in .graph .edge { stroke-dashoffset: 0; }
-  @media (max-width: 560px) { .models { grid-template-columns: 1fr; } }
-
-  /* smaller projects */
-  .minis { margin: 16px 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
-  .mini { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); column-gap: 32px; margin: 0; padding: 14px 0; border-top: 1px solid var(--line); }
-  .mini h4 { font-size: 1.0625rem; margin: 0; grid-row: span 2; }
-  .mini p { color: var(--ink-2); font-size: 0.9375rem; margin: 0; }
-  .mini .meta { margin: 2px 0 0; font-size: 0.875rem; color: var(--muted); }
-  @media (max-width: 700px) { .mini { grid-template-columns: minmax(0, 1fr); } .mini h4 { grid-row: auto; margin-bottom: 4px; } }
-  .mini.hl { background: var(--mine-wash); }
-
-  /* ideas board */
-  h3.group { font-size: 1.25rem; margin: 24px 0 4px; }
-  .ideas { list-style: none; padding: 0; margin: 0; max-width: 30rem; }
-  .ideas li { margin: 0; padding: 12px 0; border-top: 1px solid var(--line); font-size: 0.9375rem; line-height: 1.55; }
-  .ideas li strong { display: block; font-size: 1rem; margin-bottom: 2px; }
-  .more-ideas { margin-top: 20px; max-width: 30rem; }
-  .more-ideas summary { cursor: pointer; color: var(--ink-2); padding: 8px 0; }
-
-  /* skills */
-  .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 48px; margin: 0; }
-  .skills dt { font-weight: 600; margin-top: 10px; }
-  .skills dd { margin: 6px 0 8px; }
-  .sk { font: inherit; font-size: 0.9375rem; color: var(--ink); cursor: pointer; background: var(--surface); border: 1px solid var(--line-2); border-radius: 999px; padding: 2px 11px; margin: 0 4px 8px 0; line-height: 1.6; transition: border-color .15s, background-color .15s; }
-  .sk:hover { border-color: var(--ink-2); }
-  .sk, .seg button, .legend button, .replay, .theme-btn, .tl-label a { position: relative; }
-  .sk::after, .seg button::after, .legend button::after, .replay::after, .theme-btn::after, .tl-label a::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
-  .sk[aria-pressed="true"] { border-color: var(--mine); background: var(--mine-wash); }
-  .sk-plain { display: inline-block; font-size: 0.9375rem; color: var(--muted); margin: 0 4px 8px 0; }
-  .sk-out { margin: 18px 0 0; padding: 12px 16px; border: 1px solid var(--line-2); background: var(--surface); border-radius: 10px; }
-  .sk-out:empty { display: none; }
-  @media (max-width: 760px) { .skills { grid-template-columns: 1fr; } }
-
-  /* education */
-  .edu { border-bottom: 1px solid var(--line); }
-  .ed { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); column-gap: 32px; padding: 16px 0; border-top: 1px solid var(--line); }
-  .ed h3 { font-size: 1.25rem; grid-row: span 2; }
-  .ed p { font-size: 0.9375rem; color: var(--ink-2); margin: 0; }
-  .ed p.meta { color: var(--muted); margin: 0 0 4px; }
-  @media (max-width: 700px) { .ed { grid-template-columns: minmax(0, 1fr); } .ed h3 { grid-row: auto; margin-bottom: 4px; } }
-
-  /* contact */
-  footer { margin-top: 72px; border-top: 1px solid var(--line); background: var(--surface); }
-  footer .wrap { padding-top: 56px; padding-bottom: 56px; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px; align-items: end; }
-  footer h2 { margin-bottom: 14px; }
-  footer p { color: var(--ink-2); max-width: 620px; }
-  .fine { color: var(--muted); font-size: 0.875rem; grid-column: 1 / -1; margin: 0; }
-  @media (max-width: 900px) { footer .wrap { grid-template-columns: 1fr; } }
-
-  /* reveal on scroll, only when JS runs: without it everything is visible */
-  .js .grow { transform: scaleX(0); transition: transform .9s cubic-bezier(.2, .7, .2, 1) var(--d, 0s); }
-  .js .in .grow { transform: scaleX(1); }
-  .js .dots .dot { transform: scale(0); transition: transform .5s cubic-bezier(.2, .7, .2, 1) var(--d, 0s); }
-  .js .in .dots .dot { transform: scale(1); }
-
-  @media (prefers-reduced-motion: reduce) {
-    .js .grow, .js .dots .dot, .js .graph .edge, .btn { transition: none; }
-    dialog[open] { animation: none; }
-    .js .grow, .js .dots .dot { transform: none; }
-    .pipe.run .packet { animation: none; }
-  }
-</style>
+    try {
+      const saved = localStorage.getItem("portfolio-language");
+      if (saved === "en" || (!saved && navigator.language && !navigator.language.toLowerCase().startsWith("fr"))) {
+        document.documentElement.lang = "en";
+      }
+    } catch {}
+  </script>
+  <script type="module" src="assets/site.js"></script>
+  <link rel="stylesheet" href="assets/style-strip.css">
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="top">
-  <div class="wrap">
-    <a class="home" href="#main">Clément Vurpillot</a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li class="wide"><a href="#skills">Skills</a></li>
-        <li class="wide"><a href="#education">Education</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><button class="theme-btn" id="pickOpen" type="button" aria-haspopup="dialog">Versions</button></li>
-        <li><button class="theme-btn" id="themeBtn" type="button">Dark</button></li>
-      </ul>
-    </nav>
+<body id="top">
+<a class="skip" href="#main"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
+<style-strip current="editorial"></style-strip>
+<script src="assets/style-strip.js"></script>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+</svg>
+<header class="wrap">
+  <a class="brand" href="#top"><img src="assets/mark.svg" width="36" height="33" alt="">Oradixx</a>
+  <nav id="nav" aria-label="Navigation">
+    <a href="#projects"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+    <a href="#profile"><span lang="fr">Parcours</span><span lang="en">Background</span></a>
+    <a href="#factory">Software Factory</a>
+  </nav>
+  <div class="tools">
+    <div class="language" role="group" aria-label="Langue / Language">
+      <button type="button" lang="fr" aria-label="FR — Français" aria-pressed="true">FR</button><span>/</span><button type="button" lang="en" aria-label="EN — English" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn small" href="#contact">Contact <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
   </div>
 </header>
-
 <main id="main">
-  <div class="wrap hero">
+  <section class="hero wrap" aria-labelledby="name">
     <div>
-      <p class="status">Open to a 6-month internship or VIE from <strong>February 2027</strong></p>
-      <h1>Clément Vurpillot</h1>
-      <p class="role">Final-year data and AI engineering student at ESILV, Paris. Looking for work in data engineering, MLOps, machine learning, AI engineering or data science.</p>
-      <ul class="facts">
-        <li><a href="#certam">CERTAM internship</a>: a dashboard that took 3 hours to load now loads in <span class="fig-num">30 s</span>.</li>
-        <li><a href="#chip">NFL Big Data Bowl Paris Side Quest</a>: <span class="fig-num">2nd place</span> in a team of 3.</li>
-      </ul>
-      <p class="btns">
-        <a class="btn primary" href="Clement_Vurpillot_CV.pdf" download>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          CV (PDF, one page)
-        </a>
-        <button class="btn" type="button" id="tldrOpen" aria-haspopup="dialog">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M10 2h4"/></svg>
-          60-second summary
-        </button>
-      </p>
-      <p class="links"><a href="https://www.linkedin.com/in/clement-vurpillot/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a> <a href="https://github.com/Oradixx"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a></p>
+      <p class="mono status"><span lang="fr">Stage Aubay · fév. – août 2027</span><span lang="en">Aubay internship · Feb – Aug 2027</span></p>
+      <h1 id="name">Clément<br>Vurpillot<span>.</span></h1>
+      <p class="role"><span lang="fr">Élève-ingénieur <strong>Data &amp; IA</strong> à l’ESILV, Paris.</span><span lang="en">Final-year <strong>Data &amp; AI</strong> engineering student at ESILV, Paris.</span></p>
+      <p class="intro"><span lang="fr">Stage de fin d’études de 6 mois chez <strong>Aubay</strong> (Data Quality Challenge), de février à août 2027.</span><span lang="en">6-month end-of-studies internship at <strong>Aubay</strong> (Data Quality Challenge), from February to August 2027.</span></p>
+      <div class="actions">
+        <a class="btn" href="#projects"><span lang="fr">Voir mes projets</span><span lang="en">Explore projects</span> <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+        <a class="text-link" href="Clement_Vurpillot_CV.pdf" download><span lang="fr">Mon CV</span><span lang="en">Résumé</span> <small>PDF</small> <svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+      </div>
     </div>
-
-    <figure class="fig tl" aria-labelledby="tlTitle">
-      <p class="fig-title" id="tlTitle">Studies and work, 2022–2027</p>
-      <p class="fig-sub">The vertical line marks today. The dashed slot is the one I'm looking to fill.</p>
-      <div class="tl-grid" id="timeline">
-        <div class="tl-label"><a href="#education">ESILV, engineering degree</a><small>September 2022 – August 2027</small></div>
-        <div class="tl-track"><span class="tl-seg" data-from="2022-09" data-to="2027-08"></span></div>
-        <div class="tl-label"><a href="#education">Riga Technical University</a><small>Exchange semester, January – June 2025</small></div>
-        <div class="tl-track"><span class="tl-seg" data-from="2025-01" data-to="2025-06"></span></div>
-        <div class="tl-label"><a href="#diduenjoy">Diduenjoy</a><small>Internship in 2024, freelance in August 2025</small></div>
-        <div class="tl-track"><span class="tl-seg" data-from="2024-07" data-to="2024-10"></span><span class="tl-seg" data-from="2025-08" data-to="2025-08"></span></div>
-        <div class="tl-label"><a href="#certam">CERTAM</a><small>Data and AI engineering intern, April – August 2026</small></div>
-        <div class="tl-track"><span class="tl-seg" data-from="2026-04" data-to="2026-08"></span></div>
-        <div class="tl-label open-row"><a href="#contact">Internship or VIE, 6 months</a><small>From February 2027</small></div>
-        <div class="tl-track"><span class="tl-seg open" data-from="2027-02" data-to="2027-07"></span></div>
-        <div aria-hidden="true"></div>
-        <div class="tl-axis" id="tlAxis" aria-hidden="true"></div>
+    <figure class="terrain">
+      <div class="plot">
+        <svg id="surface" viewBox="0 0 600 440" aria-hidden="true"></svg>
+        <i></i><i></i><i></i><i></i>
+      </div>
+      <figcaption>
+        <div><a href="#grid" class="mono"><span class="fig-id">Fig. 01 &nbsp; / &nbsp; </span>France Grid Forecast <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <p><span lang="fr">Électricité en France · 11–24 oct. 2026</span><span lang="en">French power demand · 11–24 Oct 2026</span></p></div>
+        <div class="series" role="group" aria-label="Série / Series">
+          <button type="button" aria-pressed="true" data-key="a"><span lang="fr">Mesure</span><span lang="en">Actual</span></button>
+          <button type="button" aria-pressed="false" data-key="m"><span lang="fr">Prévision</span><span lang="en">Forecast</span></button>
+        </div>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="wrap block" id="projects">
+    <div class="section-title">
+      <h2><sup>01</sup><span lang="fr">Projets choisis</span><span lang="en">Selected work</span></h2>
+      <a class="text-link" href="#catalog"><span lang="fr">Tous les projets (21)</span><span lang="en">All projects (21)</span> <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+    </div>
+    <article class="feature">
+      <div class="art"><img src="assets/playbook.svg" width="560" height="350" alt=""></div>
+      <div class="copy">
+        <p class="mono"><span lang="fr">2ᵉ place · Hackathon NFL · Oct. 2026</span><span lang="en">2nd place · NFL hackathon · Oct 2026</span></p>
+        <h3>Chip Advisor</h3>
+        <p><span lang="fr">Un tight end peut-il protéger son quarterback en ralentissant brièvement un défenseur avant de partir en course ? Au NFL Big Data Bowl Paris Side Quest, notre équipe de trois a mesuré une baisse de 26 % de la pression exercée par ce défenseur. La pression globale sur le jeu reste proche de 44 %.</span><span lang="en">Can a tight end protect the quarterback by briefly blocking a defender before running a route? At the NFL Big Data Bowl Paris Side Quest, our team of three found a 26% drop in pressure from that edge rusher. Overall play pressure remained around 44%.</span></p>
+        <p class="stack">Python · pandas · Mistral API · Kiro · Vercel</p>
+        <div class="actions"><a href="https://chip-advisor-rouge.vercel.app"><span lang="fr">Voir la démo</span><span lang="en">Live demo</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://github.com/alvaro-serero/nfl-chip-advisor">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </div>
+    </article>
+    <article class="feature" id="grid">
+      <div class="art chart">
+        <div class="mono">MAPE &nbsp; / &nbsp; <span lang="fr">8 semaines de test</span><span lang="en">8-week holdout</span></div>
+        <div class="bar">RTE <b><span lang="fr">1,45 %</span><span lang="en">1.45%</span></b></div>
+        <div class="bar mine">France Grid Forecast <b><span lang="fr">1,87 %</span><span lang="en">1.87%</span></b></div>
+        <div class="bar"><span lang="fr">Modèle naïf</span><span lang="en">Naive baseline</span> <b><span lang="fr">3,50 %</span><span lang="en">3.50%</span></b></div>
+      </div>
+      <div class="copy">
+        <p class="mono">Data Engineering · Machine Learning</p>
+        <h3>France Grid Forecast</h3>
+        <p><span lang="fr">Chaque jour, mon pipeline prévoit la consommation électrique française heure par heure pour le lendemain. Il vérifie les données avec 19 tests dbt, puis compare mes prévisions aux mesures réelles, aux prévisions de RTE et à un modèle naïf.</span><span lang="en">Every day, my pipeline forecasts France’s electricity demand for each hour of the following day. It checks the data with 19 dbt tests, then scores my forecasts against actual demand alongside RTE and a naive baseline.</span></p>
+        <p class="stack">Python · dbt · DuckDB · scikit-learn · GitHub Actions</p>
+        <div class="actions"><a href="https://oradixx.github.io/france-grid-forecast/"><span lang="fr">Voir les prévisions</span><span lang="en">View forecasts</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://github.com/Oradixx/france-grid-forecast">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </div>
+    </article>
+    <article class="feature">
+      <div class="art type-art">
+        <p class="mono"><span lang="fr">Avis d’assurance · NLP</span><span lang="en">Insurance reviews · NLP</span></p>
+        <div aria-hidden="true">± ★</div>
+        <strong><span lang="fr">89 %</span><span lang="en">89%</span></strong>
+        <p><span lang="fr">des notes prédites à une étoile près</span><span lang="en">of ratings predicted within one star</span></p>
+      </div>
+      <div class="copy">
+        <p class="mono">NLP · RAG · MLOps</p>
+        <h3>Insurance Reviews</h3>
+        <p><span lang="fr">Sur près de 24 000 avis d’assurance en français, j’ai étudié le lien entre le texte et la note. Sur 4 814 avis de test, MiniLM atteint un F1 macro de 0,46 contre 0,43 pour la régression logistique. Une application permet aussi d’interroger les avis avec Llama 3 en local.</span><span lang="en">I studied the relationship between text and star ratings in nearly 24,000 French insurance reviews. On 4,814 test reviews, MiniLM reached a macro F1 of 0.46 versus 0.43 for logistic regression. A separate app lets users query the reviews locally with Llama 3.</span></p>
+        <p class="stack">PyTorch · Hugging Face · Ollama · MLflow · FastAPI</p>
+        <div class="actions"><a href="https://github.com/Oradixx/insurance-reviews-nlp">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </div>
+    </article>
+    <div id="catalog">
+      <h3><span lang="fr">Index des projets</span><span lang="en">Project index</span></h3>
+      <div class="filters">
+        <label><span lang="fr">Recherche</span><span lang="en">Search</span><input type="search" id="search" placeholder="Python, Bief, NLP…"></label>
+        <label><span lang="fr">Catégorie</span><span lang="en">Category</span><select id="category"></select></label>
+        <label><span lang="fr">Technologie</span><span lang="en">Technology</span><select id="tech"></select></label>
+        <button type="button" id="reset"><span lang="fr">Effacer</span><span lang="en">Reset</span></button>
+      </div>
+      <p class="mono" role="status" id="count"></p>
+      <div id="results"></div>
+      <button type="button" class="btn" id="more" aria-controls="results"><span lang="fr">Afficher les 21 projets</span><span lang="en">Show all 21 projects</span> <svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+      <noscript><a href="https://github.com/Oradixx"><span lang="fr">Voir les dépôts sur GitHub</span><span lang="en">Browse repositories on GitHub</span></a></noscript>
+    </div>
+  </section>
+  <section class="wrap block" id="profile">
+    <div class="section-title"><h2><sup>02</sup><span lang="fr">Parcours</span><span lang="en">Background</span></h2><a class="text-link" href="Clement_Vurpillot_CV.pdf" download>CV PDF <svg class="icon" aria-hidden="true"><use href="#download"/></svg></a></div>
+    <div class="split">
+      <h3><span lang="fr">Expériences</span><span lang="en">Experience</span></h3>
+      <div>
+        <article>
+          <p class="mono">02/2027 – 08/2027 · <span lang="fr">6 mois</span><span lang="en">6 months</span></p>
+          <h4>Aubay</h4>
+          <b>Data Quality Challenge — <span lang="fr">Stage de fin d’études</span><span lang="en">End-of-studies Intern</span></b>
+          <p><span lang="fr">Stage de fin d’études validé de 6 mois, de février à août 2027.</span><span lang="en">Confirmed 6-month end-of-studies internship, from February to August 2027.</span></p>
+        </article>
+        <article>
+          <p class="mono">04/2026 – 08/2026 · Rouen</p>
+          <h4>CERTAM</h4>
+          <b>Data &amp; AI Engineering Intern</b>
+          <p><span lang="fr">J’ai construit un pipeline de télémétrie pour moteurs de navires. Chaque seconde, les données du bus CAN J1939 passaient par S3 en Parquet puis par Python asynchrone vers TimescaleDB. Avec des vues matérialisées SQL, j’ai ramené le chargement du tableau de bord de 3 heures à 30 secondes.</span><span lang="en">I built a pipeline for marine engine telemetry. Every second, CAN J1939 data flowed through S3 in Parquet format and asynchronous Python into TimescaleDB. SQL materialized views cut dashboard load time from 3 hours to 30 seconds.</span></p>
+          <p><span lang="fr">En cas de panne d’un capteur de particules, un modèle Random Forest reconstituait les mesures avec un R² allant jusqu’à 0,96. J’ai expliqué ses prédictions aux ingénieurs avec SHAP. Une alerte Grafana a aussi signalé un filtre en train de se colmater avant la panne moteur.</span><span lang="en">When a particle sensor failed, a random forest reconstructed its readings with an R² of up to 0.96. I used SHAP to explain the predictions to test engineers. A Grafana alert also caught a clogging filter before engine failure.</span></p>
+        </article>
+        <article>
+          <p class="mono"><span lang="fr">Stage</span><span lang="en">Internship</span> 07–10/2024 · Freelance 08/2025 · Paris</p>
+          <h4>Diduenjoy</h4>
+          <b>Data Labeling &amp; Quality Supervisor</b>
+          <p><span lang="fr">J’ai encadré cinq stagiaires avec un délai de traitement de 72 h, réalisé les audits qualité hebdomadaires et évalué la précision et le rappel des modèles NLP en production.</span><span lang="en">I supervised five interns under a 72-hour SLA, ran weekly quality audits and measured precision and recall for production NLP models.</span></p>
+        </article>
+      </div>
+    </div>
+    <div class="split">
+      <h3><span lang="fr">Formation</span><span lang="en">Education</span></h3>
+      <div>
+        <article>
+          <p class="mono">09/2022 – 08/2027 · Paris La Défense</p>
+          <h4>ESILV</h4>
+          <p><span lang="fr">Dernière année du diplôme d’ingénieur, majeure Data &amp; Intelligence Artificielle. Formation accréditée par la CTI, niveau master, 300 ECTS.</span><span lang="en">Final year of a CTI-accredited engineering degree in Data &amp; Artificial Intelligence, master’s level, 300 ECTS.</span></p>
+          <p>Deep Learning · MLOps · NLP · LLM &amp; GenAI · Apache Spark · NoSQL · Data Mining</p>
+        </article>
+        <article>
+          <p class="mono">01/2025 – 06/2025 · <span lang="fr">Lettonie</span><span lang="en">Latvia</span></p>
+          <h4>Riga Technical University</h4>
+          <p><span lang="fr">Semestre d’échange en Data Science et IA, intégralement en anglais.</span><span lang="en">Exchange semester in Data Science and AI, taught entirely in English.</span></p>
+        </article>
+      </div>
+    </div>
+    <div class="split">
+      <h3><span lang="fr">Compétences</span><span lang="en">Skills</span></h3>
+      <dl>
+        <dt><span lang="fr">Langages</span><span lang="en">Programming</span></dt><dd>Python (pandas, NumPy), SQL, JavaScript, Java, Rust, CQL, Cypher</dd>
+        <dt>Data</dt><dd>PostgreSQL, TimescaleDB, DuckDB, dbt, Parquet, Cassandra, Neo4j, Spark</dd>
+        <dt>ML &amp; <span lang="fr">IA</span><span lang="en">AI</span></dt><dd>scikit-learn, PyTorch, Hugging Face, BERT, LLM, RAG, SHAP</dd>
+        <dt>Cloud &amp; MLOps</dt><dd>Docker, GitHub Actions, AWS, FastAPI, MLflow, Nginx, Grafana, Linux</dd>
+        <dt><span lang="fr">Langues</span><span lang="en">Languages</span></dt><dd><span lang="fr">Français natif · Anglais C1 (TOEFL ITP 633/677) · Allemand A2</span><span lang="en">Native French · English C1 (TOEFL ITP 633/677) · German A2</span></dd>
+        <dt>Certifications</dt><dd>Scrum &amp; Agile methods · IBM Data Fundamentals</dd>
+      </dl>
+    </div>
+  </section>
+  <section class="wrap block" id="factory">
+    <div class="section-title"><h2><sup>03</sup><span lang="fr">Ce que j’utilise</span><span lang="en">My toolkit</span></h2></div>
+    <div class="split factory-head">
+      <h3>Software Factory</h3>
+      <div>
+        <p><span lang="fr">Je travaille sur un Mac Apple M5 avec 24 Go de RAM. Depuis T3 Code, je répartis les tâches entre Antigravity, Claude Code, Codex, OpenCode et Mistral Vibe. Dans la barre des menus, mon application <a href="https://github.com/Oradixx/Bief">Bief</a> suit les quotas et le budget.</span><span lang="en">I work on an Apple M5 Mac with 24 GB of RAM. In T3 Code I route tasks across Antigravity, Claude Code, Codex, OpenCode and Mistral Vibe. My menu bar app <a href="https://github.com/Oradixx/Bief">Bief</a> tracks quotas and budget.</span></p>
+        <a class="text-link" href="https://github.com/Oradixx/my-software-factory"><span lang="fr">Lire la documentation</span><span lang="en">Read the documentation</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+    <figure class="schema">
+      <figcaption class="mono"><span lang="fr">Poste de travail et accès distant</span><span lang="en">Workstation and remote access</span></figcaption>
+      <div class="topology">
+        <div class="node mac">
+          <svg viewBox="0 0 64 48" aria-hidden="true"><rect x="7" y="3" width="50" height="34" rx="3"/><path d="M7 37 2 43h60l-5-6M25 42h14M21 15l6 5-6 5m10 0h9"/></svg>
+          <b>Mac · Apple M5</b><span>24 <span lang="fr">Go</span><span lang="en">GB</span> RAM · T3 Code</span><span>Bief · <span lang="fr">Barre des menus</span><span lang="en">Menu bar</span></span>
+        </div>
+        <div class="wire wake">
+          <span>InstaADE</span><svg viewBox="0 0 100 18" aria-hidden="true"><path d="M0 9h98m-8-7 8 7-8 7"/></svg>
+        </div>
+        <div class="node vm">
+          <svg viewBox="0 0 64 48" aria-hidden="true"><rect x="6" y="4" width="52" height="17" rx="3"/><rect x="6" y="27" width="52" height="17" rx="3"/><path d="M13 13h3m5 0h3m14 0h12M13 36h3m5 0h3m14 0h12"/></svg>
+          <b>VM Linux · InstaBox</b><span><span lang="fr">Serveur T3 Code</span><span lang="en">T3 Code server</span></span><span>4 vCPU · 8 <span lang="fr">Go</span><span lang="en">GB</span> RAM</span>
+        </div>
+        <div class="wire phone">
+          <span>T3 Connect</span><svg viewBox="0 0 100 18" aria-hidden="true"><path d="M100 9H2m8-7L2 9l8 7"/></svg>
+        </div>
+        <div class="node mobile">
+          <svg viewBox="0 0 64 48" aria-hidden="true"><rect x="20" y="2" width="24" height="44" rx="4"/><path d="M28 7h8m-8 34h8M25 23q7-7 14 0m-11 4q4-4 8 0m-5 4h2"/></svg>
+          <b>iPhone</b><span>T3 Connect</span><span><span lang="fr">Raccourci iOS</span><span lang="en">iOS Shortcut</span></span>
+        </div>
+        <div class="branch local">
+          <b>Local · <span lang="fr">sans réseau sortant</span><span lang="en">no outbound network</span></b>
+          <span>sandbox-exec</span><span>qwen4 · mflux</span>
+        </div>
+        <div class="branch cloud">
+          <b>Cloud · <span lang="fr">VM distante</span><span lang="en">Remote VM</span></b>
+          <span>Antigravity · Claude Agent</span><span>Codex · OpenCode</span>
+        </div>
       </div>
     </figure>
-  </div>
 
-
-  <section id="experience" class="wrap" aria-labelledby="experience-h">
-    <h2 id="experience-h" class="reveal">Experience</h2>
-
-    <div class="row feature reveal" id="certam" data-id="certam">
-      <div class="txt">
-        <h3>Data and AI engineering intern, CERTAM</h3>
-        <p class="meta">Rouen, April–August 2026. CERTAM is an applied research centre that tests engines and their emissions.</p>
-        <ul>
-          <li>Built the ingestion pipeline for vessel telemetry sampled at 1&nbsp;Hz. The pipeline stores the J1939 CAN bus data in AWS S3 as Parquet, and async Python code loads it into PostgreSQL with TimescaleDB.</li>
-          <li>Trained a Random Forest that rebuilds particulate readings when the sensor fails (R² up to 0.96), explained it with SHAP and presented it to the test engineers.</li>
-          <li>Moved slow dashboard queries into SQL materialised views. The dashboard now loads in <mark>30 seconds</mark>; it used to take 3 hours.</li>
-          <li>Deployed a Streamlit app and real-time Grafana alerting on a hardened Linux VPS. The pressure-drop alert caught a clogging filter before the engine failed.</li>
-        </ul>
-      </div>
-      <figure class="fig">
-        <p class="fig-title">The telemetry pipeline I built</p>
-        <p class="fig-sub">Vessel telemetry, sampled once per second. Each box is one stage, in order.</p>
-        <div class="fig-cols"><div>
-        <ol class="pipe" id="pipe">
-          <li><div class="node"><b>CAN bus on the vessel</b><span>J1939 frames, 1 Hz</span></div><span class="conn" aria-hidden="true"><span class="packet"></span></span></li>
-          <li><div class="node"><b>AWS S3</b><span>Parquet files</span></div><span class="conn" aria-hidden="true"><span class="packet"></span></span></li>
-          <li><div class="node"><b>Loader</b><span>async Python</span></div><span class="conn" aria-hidden="true"><span class="packet"></span></span></li>
-          <li><div class="node"><b>PostgreSQL with TimescaleDB</b><span>materialised views</span></div><span class="conn" aria-hidden="true"><span class="packet"></span></span></li>
-          <li><div class="node"><b>Grafana</b><span>real-time alerts</span></div></li>
-        </ol>
-        <p class="fig-note"><button class="replay" type="button" id="pipeReplay">Replay the data flow</button></p>
-        </div><div>
-        <p class="fig-title mt">Dashboard load time</p>
-        <div class="bars" role="img" aria-label="Dashboard load time: 3 hours before, 30 seconds with the materialised views.">
-          <span class="lab">Before</span><span class="trk"><span class="bar b-base grow"></span></span><span class="num">3 h</span>
-          <span class="lab">With materialised views</span><span class="trk"><span class="bar b-mine w-certam grow"></span></span><span class="num">30 s</span>
-        </div>
-        <p class="fig-note">Same scale for both bars: 30 seconds is 1/360 of 3 hours.</p>
-        </div></div>
-      </figure>
+    <div class="policies">
+      <div><h4><span lang="fr">Routage</span><span lang="en">Routing</span></h4><p><span lang="fr">Avant de modifier le code, l’orchestrateur estime la taille du changement. Au-delà d’environ 50 lignes, il délègue. Pour ces changements, sauf tâches mécaniques déjà testées, et avant toute publication, une autre famille de modèles relit le travail.</span><span lang="en">The orchestrator estimates the change before editing and delegates above roughly 50 lines. Changes above that size, except tested mechanical work, and anything bound for publication are reviewed by another model family.</span></p></div>
+      <div><h4><span lang="fr">Exécution locale</span><span lang="en">Local execution</span></h4><p><span lang="fr">Quand le travail doit rester sur le Mac, je lance directement qwen4 ou mflux, sans passer par le cloud. Le bac à sable sandbox-exec bloque le réseau. La VM Linux n’héberge aucun modèle local.</span><span lang="en">For work that must stay on the Mac, I launch qwen4 or mflux directly. The sandbox-exec sandbox blocks network access. The Linux VM hosts no local models.</span></p></div>
+      <div><h4><span lang="fr">Confidentialité</span><span lang="en">Privacy</span></h4><p><span lang="fr">Je réserve les données protégées aux fournisseurs de confiance. Pour du contenu ordinaire, les modèles hors liste tournent dans une instance OpenCode isolée, sans accès à T3, au Trousseau ou à mon dossier personnel.</span><span lang="en">Protected data goes only to trusted providers. For ordinary content, models outside that list run in a separate OpenCode instance with no access to T3, Keychain or my home directory.</span></p></div>
     </div>
-
-    <div class="row solo reveal" id="diduenjoy">
-      <div class="txt">
-        <h3>Data labelling and quality supervisor, Diduenjoy</h3>
-        <p class="meta">Paris. Internship in July–October 2024, freelance again in August 2025.</p>
-        <ul>
-          <li>Supervised a team of 5 interns working under a 72-hour SLA, and ran weekly data quality audits.</li>
-          <li>Labelled customer verbatims against business taxonomies and measured the precision and recall of the NLP models in production.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects" class="wrap" aria-labelledby="projects-h">
-    <h2 id="projects-h" class="reveal">Projects</h2>
-
-    <div class="row feature reveal" id="chip" data-id="chip">
-      <div class="txt">
-        <h3><a href="https://github.com/alvaro-serero/nfl-chip-advisor">Chip Advisor</a></h3>
-        <p class="meta">NFL Big Data Bowl Paris Side Quest, a hackathon by AWS, the NFL and Epitech, October 2026. 2nd place, team of 3. The repository is hosted by a teammate.</p>
-        <p>We measured whether a tight end or a running back who "chips" a pass rusher before running his route protects the quarterback, on NFL Next Gen Stats tracking and PFF data for weeks 1–8 of 2021. A chip by an in-line tight end or by a running back cuts that rusher's pressure by about a quarter (<mark>−26&nbsp;%</mark> for the tight end); one by a receiver lined up in the slot or wide barely changes it. Holding the contact for more than a second helps more, but the player then leaves for his route at 2.20&nbsp;s after the snap instead of 1.50&nbsp;s.</p>
-        <p>The chip moves the pressure rather than removing it: on the whole play it stays around 44&nbsp;%. On the sacks that still happen, the player who chipped was open 36 times out of 88, so our advice to the QB coach is to look for him at about 3 seconds.</p>
-        <p>We turned this into <a href="https://chip-advisor-rouge.vercel.app">Chip Advisor</a>, a web tool that tells a coach whether to chip, with whom, for how long, and what to do next, with a briefing written by Mistral. Built with Kiro, AWS's agentic IDE.</p>
-        <p class="stack">Stack: Python, pandas, Mistral API, Kiro, Vercel.</p>
-      </div>
-      <figure class="fig">
-        <p class="fig-title">Pressure on the chipped edge rusher</p>
-        <p class="fig-sub">Grey: the same rushers when nobody chips them (12.8&nbsp;% of their rushes). Orange: with a chip, by who chips.</p>
-        <div class="dots" id="chipType" role="img" aria-label="Pressure on the edge rusher: 12.8 percent without a chip, 10.2 percent when an in-line tight end chips him, 10.1 percent with a running back, 12.3 percent with a receiver in the slot or wide."></div>
-        <p class="fig-note">The slot or wide receiver's effect is within noise (its 95&nbsp;% interval includes no effect).</p>
-        <p class="fig-title mt">The cost of a longer chip</p>
-        <p class="fig-sub">Chips held more than 1&nbsp;s, against chips of 0.3 to 0.6&nbsp;s.</p>
-        <div class="dots" id="chipTime" role="img" aria-label="Chips held more than one second, against chips of 0.3 to 0.6 seconds: the rusher's pressure goes from 12.9 to 8.5 percent, and the player leaves for his route at 2.20 seconds after the snap instead of 1.50."></div>
-      </figure>
-    </div>
-
-    <div class="row reveal" id="nlp" data-id="nlp">
-      <div class="txt">
-        <h3><a href="https://github.com/Oradixx/insurance-reviews-nlp">NLP on 24,000 insurance reviews</a></h3>
-        <p class="meta">School project (NLP course, ESILV), March 2026, team of 2. The serving part was added in September 2026.</p>
-        <p>We predicted the star rating of about 24,000 French insurance reviews. A TF-IDF and logistic regression baseline reached 52&nbsp;% accuracy, and MiniLM embeddings with a small PyTorch classifier reached <mark>54&nbsp;%</mark>. The Streamlit app adds zero-shot topic detection and RAG answers; we replaced Flan-T5 with Llama 3 running locally because Flan-T5 hallucinated more in our tests.</p>
-        <p>After the course, the baseline became a FastAPI service in Docker, tested in CI. Training runs are tracked in MLflow, and a model below 0.40 macro F1 is never saved.</p>
-        <p class="stack">Stack: Hugging Face, PyTorch, Llama 3 (Ollama), MLflow, FastAPI, Docker.</p>
-      </div>
-      <figure class="fig">
-        <p class="fig-title">Star rating prediction, test set of 4,814 reviews</p>
-        <p class="fig-sub">The embeddings beat the baseline, but only slightly.</p>
-        <div class="legend" aria-hidden="true"><span class="item"><i class="key k-n"></i>TF-IDF baseline</span><span class="item"><i class="key k-m"></i>MiniLM embeddings</span></div>
-        <div class="dots" id="nlpDots" role="img" aria-label="Accuracy: TF-IDF 52 percent, MiniLM 54 percent. Macro F1: TF-IDF 0.43, MiniLM 0.46."></div>
-      </figure>
-    </div>
-
-    <div class="row reveal" id="crypto" data-id="crypto">
-      <div class="txt">
-        <h3><a href="https://github.com/Oradixx/CryptoIndexLab">CryptoIndexLab</a></h3>
-        <p class="meta">School project (containerisation course, ESILV), March 2026, team of 3.</p>
-        <p>A web app to build and track custom crypto indexes, run as containers. Two FastAPI services (accounts with JWT, index management) run 2 replicas each behind an Nginx gateway that balances the load, and each service has its own PostgreSQL on a separate Docker network.</p>
-        <p>CI builds hardened images and fails on any Trivy finding of medium severity or above. We demoed it on AWS Lightsail, and it opens in one click in GitHub Codespaces. My part was the Nginx gateway and load balancer, and the networking between the APIs and their databases.</p>
-        <p class="stack">Stack: FastAPI, PostgreSQL, Docker Compose, Nginx, Trivy.</p>
-      </div>
-      <figure class="fig">
-        <p class="fig-title">Architecture</p>
-        <p class="fig-sub">Eight containers on three Docker networks. The gateway, the front end and the APIs share <code>frontend-net</code>; each database is reachable only from its own API.</p>
-        <div class="arch" role="img" aria-label="Architecture: the browser talks to an Nginx gateway and load balancer, which sends traffic to two replicas of the accounts API and two replicas of the index API. Each API has its own PostgreSQL database on its own Docker network. The gateway and the networks were my part.">
-          <div class="n wide down"><b>Browser</b><span>single-page app</span></div>
-          <div class="n wide mine-n down"><b>Nginx gateway</b><span>serves the front end, balances /api1 and /api2</span></div>
-          <div class="net"><em>api1-db-net</em><div class="n down"><b>api1 × 2</b><span>FastAPI, JWT</span></div><div class="n"><b>PostgreSQL</b><span>crypto_auth</span></div></div>
-          <div class="net"><em>api2-db-net</em><div class="n down"><b>api2 × 2</b><span>FastAPI, CoinGecko data</span></div><div class="n"><b>PostgreSQL</b><span>crypto_index</span></div></div>
-        </div>
-        <div class="arch-legend" aria-hidden="true"><span><i class="sw solid"></i>My part: gateway and load balancer</span><span><i class="sw dash"></i>My part: database networking</span></div>
-      </figure>
-    </div>
-
-    <div class="row reveal" id="lol" data-id="lol">
-      <div class="txt">
-        <h3><a href="https://oradixx.github.io/LoL-ratings/">LoL Ratings 3.0</a></h3>
-        <p class="meta">Personal project, 2026. The write-up is in French. <a href="https://github.com/Oradixx/LoL-ratings">Code</a></p>
-        <p>A rating of professional League of Legends players that accounts for the strength of their teammates and of their league. It is a ridge regression on each game's final gold difference (RAPM), with league levels linked through international events and transfers, and a box-score prior learned per role.</p>
-        <p>I built it on the 10,044 pro games of 2025, then tested it on the 2026 season, retrained each month. It called <mark>65.4&nbsp;%</mark> of the 8,566 games correctly; an Elo rating updated after every game called 63.8&nbsp;%.</p>
-        <p class="stack">Stack: pandas, SciPy, scikit-learn, GitHub Actions, GitHub Pages.</p>
-      </div>
-      <figure class="fig">
-        <p class="fig-title">Games called correctly, 2026 season</p>
-        <p class="fig-sub">8,566 pro games the model never saw while it was built.</p>
-        <div class="dots" id="lolDots" role="img" aria-label="Games called correctly in 2026: KDA 60.3 percent, Elo per team 63.8, Elo per player 63.8, LoL Ratings 3.0 65.4."></div>
-        <p class="fig-note">The Elo ratings are updated after every game, which favours them; my model is only retrained once a month.</p>
-      </figure>
-    </div>
-
-    <div class="row reveal" id="fgf" data-id="fgf">
-      <div class="txt">
-        <h3><a href="https://oradixx.github.io/france-grid-forecast/">France Grid Forecast</a></h3>
-        <p class="meta">Personal project. Its first live forecast was for 27 September 2026. <a href="https://github.com/Oradixx/france-grid-forecast">Code</a></p>
-        <p>Every day a GitHub Actions job forecasts France's electricity consumption for each hour of the next day, then scores the past forecasts against what was really consumed. RTE and weather data are stored as Parquet; dbt on DuckDB runs 19 data tests, and a failing test stops the run before anything is published. The gradient boosting model is retrained each week and replaces the current one only if it beats the naive baseline by at least 25&nbsp;% on the last 8 weeks.</p>
-        <p>Between 27 September and 1 November 2026 (35 days scored, one run missed), the mean hourly error was <mark>2.1&nbsp;%</mark>, against 1.5&nbsp;% for RTE's own forecast and 4.2&nbsp;% for the naive baseline.</p>
-        <p class="stack">Stack: dbt, DuckDB, scikit-learn, GitHub Actions, Parquet.</p>
-      </div>
-      <figure class="fig" id="fgfFig">
-        <p class="fig-title">France's electricity consumption, hour by hour</p>
-        <p class="fig-sub">My day-ahead forecast against what was consumed, RTE's own forecast and a naive baseline (same hour last week). The forecasts are shown as published and are never revised.</p>
-        <div class="controls"><div class="seg" role="group" aria-label="Week shown" id="fgfWeeks"></div></div>
-        <div class="legend" role="group" aria-label="Series shown, with the mean hourly error over the week" id="fgfLegend"></div>
-        <div class="plot" id="fgfPlot" tabindex="0" role="group" aria-label="Hourly chart. Use the left and right arrow keys to read the values hour by hour."></div>
-        <p class="sr" aria-live="polite" id="fgfLive"></p>
-        <details class="table"><summary>Daily errors since launch, as a table</summary><section class="tbl-scroll" id="fgfTable" tabindex="0" aria-label="Daily errors"></section></details>
-      </figure>
-    </div>
-
-    <div class="row reveal" id="trip" data-id="trip">
-      <div class="txt">
-        <h3><a href="https://github.com/Oradixx/tripadvisor-recommender">TripAdvisor recommender</a></h3>
-        <p class="meta">School project (information retrieval course, ESILV), March 2026, team of 2. Reworked in September 2026.</p>
-        <p>Given a place on TripAdvisor, recommends a similar one using only the reviews. The metadata is hidden from the models and only used to judge the answer. BM25 is rewritten as one sparse matrix product (same scores as rank_bm25), which made it cheap to re-check every model on 20 random splits. The reliable gain came from better tokenization, not from a more complex model. Keeping letters only and removing stop words made the same BM25 better on <mark>20 splits out of 20</mark>. Beyond that, the models are within noise of each other.</p>
-        <p class="stack">Stack: scikit-learn, SciPy, pytest, GitHub Actions.</p>
-      </div>
-      <figure class="fig">
-        <p class="fig-title">Scoring 900 × 900 places with BM25</p>
-        <p class="fig-sub">Same scores as rank_bm25, computed as one sparse matrix product.</p>
-        <div class="bars" role="img" aria-label="BM25 scoring time: 77 seconds with rank_bm25, 0.6 seconds with the sparse matrix product.">
-          <span class="lab">rank_bm25</span><span class="trk"><span class="bar b-base grow"></span></span><span class="num">77 s</span>
-          <span class="lab">Sparse matrix product</span><span class="trk"><span class="bar b-mine w-trip grow"></span></span><span class="num">0.6 s</span>
-        </div>
-      </figure>
-    </div>
-
-    <div class="row reveal" id="movielens" data-id="movielens">
-      <div class="txt">
-        <h3><a href="https://github.com/Oradixx/movielens-nosql">MovieLens in Cassandra and Neo4j</a></h3>
-        <p class="meta">School project (NoSQL course, ESILV), March–April 2026, team of 3.</p>
-        <p>The 1,000,209 ratings of MovieLens 1M modelled twice. In Cassandra, one table per query, plus a Java aggregate because <code>AVG</code> on an integer column returns an integer. In Neo4j, a graph for collaborative filtering and for path queries with APOC and <code>shortestPath()</code>.</p>
-        <p>Users are identified by name, and some names are shared, so <mark>2,847 ratings</mark> were silently merged; we found and documented the collision. CI rebuilds both databases from a synthetic sample and checks the query results.</p>
-        <p class="stack">Stack: Cassandra, Neo4j (Cypher), Docker Compose, Python.</p>
-      </div>
-      <figure class="fig">
-        <p class="fig-title">One dataset, two data models</p>
-        <p class="fig-sub">Cassandra stores the ratings three times, each table keyed for one question; Neo4j stores them once, as relationships.</p>
-        <div class="models">
-          <div>
-            <p class="mlabel">Cassandra</p>
-            <ul class="ctables">
-              <li><code>user_activity</code><span>partition key: user name</span></li>
-              <li><code>demographic_analysis</code><span>partition key: occupation</span></li>
-              <li><code>movie_trends</code><span>partition key: movie title</span></li>
-            </ul>
-          </div>
-          <div>
-            <p class="mlabel">Neo4j</p>
-            <svg class="graph" viewBox="0 0 290 190" role="img" aria-label="Graph model: a User node is linked to a Movie node by a RATED relationship that carries the rating, and to an Occupation node by a WORKS_AS relationship.">
-              <line class="edge" x1="58" y1="95" x2="230" y2="42" pathLength="1"/>
-              <line class="edge" x1="58" y1="95" x2="230" y2="148" pathLength="1"/>
-              <text class="el" x="132" y="56">RATED {rating}</text>
-              <text class="el" x="132" y="146">WORKS_AS</text>
-              <circle class="gn" cx="58" cy="95" r="32"/><text x="58" y="99">User</text>
-              <circle class="gn" cx="240" cy="42" r="32"/><text x="240" y="46">Movie</text>
-              <circle class="gn" cx="240" cy="148" r="42"/><text x="240" y="152">Occupation</text>
-            </svg>
-          </div>
-        </div>
-        <p class="fig-note">2,847 ratings, 0.28&nbsp;% of the total, collapsed because users are identified by name.</p>
-      </figure>
-    </div>
-
-
-
-    <h3 class="reveal sub-h">Smaller projects</h3>
-    <ul class="minis">
-      <li class="mini" data-id="dpt"><h4><a href="https://github.com/Oradixx/data-pipeline-template">data-pipeline-template</a></h4><p>Async Python ingestion into TimescaleDB with a Grafana dashboard, versioned SQL migrations, a continuous aggregate and integration tests in CI. One command (<code>make up</code>) starts the whole Docker Compose stack.</p></li>
-      <li class="mini" data-id="dip"><h4><a href="https://oradixx.github.io/data-interview-prep/">Data Interview Prep</a></h4><p>118 practice questions for data engineering, MLOps, DevOps and LLM interviews, each answer explained. A static site with unit tests.</p></li>
-      <li class="mini" data-id="plumber"><h4><a href="https://oradixx.github.io/data-plumber/">Data Plumber</a></h4><p>A browser game about data pipelines. The game logic is covered by 70 unit tests, and an exhaustive solver checks that the final boss puzzle has exactly one solution.</p></li>
-      <li class="mini" data-id="car"><h4><a href="https://github.com/Oradixx/Car_Price_Prediction_Project">Used car prices</a></h4><p>Craigslist listings from Kaggle; the best model is LightGBM, with R² ≈ 0.82, against 0.49 for a linear regression.</p><p class="meta">School project, team of 3.</p></li>
-      <li class="mini" data-id="sniffer"><h4><a href="https://github.com/Oradixx/Packet_Sniffer_Rust">Packet sniffer in Rust</a></h4><p>Live capture on libpcap with BPF filters, decoding of Ethernet, IPv4/IPv6, TCP, UDP, ICMP and ARP. Decoding is unit-tested on hand-built packets.</p><p class="meta">Team of 2.</p></li>
-      <li class="mini" data-id="mern"><h4>Full-stack MERN app</h4><p>Built in a Scrum team of 3 on Jira, starting from specification documents and UML, with an 80&nbsp;% test coverage gate in CI.</p><p class="meta">No public repository.</p></li>
-      <li class="mini" data-id="templates"><h4>Project templates</h4><p>For <a href="https://github.com/Oradixx/python-project-template">Python services</a> and for <a href="https://github.com/Oradixx/course-project-template">coursework</a>: uv, Ruff, strict mypy, pytest, pre-commit, a multi-stage Dockerfile and CI.</p></li>
-    </ul>
-  </section>
-
-  <section id="ideas" class="wrap" aria-labelledby="ideas-h">
-    <h2 id="ideas-h" class="reveal">Ideas I want to build</h2>
-    <p class="meta">Projects I have scoped but not built yet, grouped by when I expect to start them.</p>
-    <h3 class="group">Next</h3>
-    <ul class="ideas">
-          <li><strong>localcascade</strong>Free local AI as a cascade: rules in code first, then a small calibrated decision model, then a local LLM, and a human only for what is left. Each stage is measured for quality, calibration, latency and memory, on my own labelled data. The first use case is watching VIE job offers. Published as a Python library.</li>
-          <li><strong>Decision-model routing for LLMRouter</strong>A plugin for the open-source LLMRouter that routes each request with the same kind of small decision model, once localcascade has shown it works.</li>
-          <li><strong>Sentiment analysis with an RNN and a small language model</strong>A recurrent network written in NumPy, compared on the same data with a 0.5B-parameter language model used as a few-shot classifier.</li>
-          <li><strong>Car price model in production</strong>Serve the used car model with experiment tracking, a FastAPI endpoint, CI/CD and drift monitoring.</li>
-        </ul>
-    <details class="more-ideas">
-      <summary>Eight more ideas, exploring and later</summary>
-      <h3 class="group">Exploring</h3>
-      <ul class="ideas">
-          <li><strong>Social benefits pre-check</strong>You describe your situation in your own words; a local model extracts the facts that matter and asks when it is unsure, and OpenFisca computes the entitlements with the official rules. Aimed at people who do not claim benefits they are owed. Runs on the device, tested on synthetic cases.</li>
-          <li><strong>Public consultation triage</strong>Sort contributions to public consultations by position and theme and find near-duplicates, on open data such as the Grand débat national.</li>
-          <li><strong>Alt text checker</strong>Check with a vision-language model whether an image's alternative text describes the image, to catch empty or misleading alt texts on a website.</li>
-          <li><strong>A guide to the right tool for each need</strong>Decision trees rather than a directory: for each common need, 3 to 6 real options with their strengths, weaknesses, price, licence and the date they were checked. Data in YAML, a site generated from it, and CI that flags dead links and stale entries.</li>
-        </ul>
-      <h3 class="group">Later</h3>
-      <ul class="ideas">
-          <li><strong>Pharmacovigilance pre-triage</strong>Check whether adverse event reports are valid and serious before a person reads them, prototyped on the public FAERS database. A real use would need a partner.</li>
-          <li><strong>Self-hosted agent</strong>A sandboxed agent on a home server, reachable from a messaging app, with read-only access to my job-offer watch. Waiting for the agents part of my LLM course.</li>
-          <li><strong>Settings bench for Windows games on Mac</strong>Try combinations of compatibility-layer settings automatically, measure crashes and frame rate, and keep the best configuration.</li>
-          <li><strong>AI-assisted reverse engineering</strong>An exercise with Claude Code and a Ghidra MCP server on a small old game I own.</li>
-        </ul>
+    <details class="routing">
+      <summary><span lang="fr">Comment je choisis les modèles</span><span lang="en">How I choose models</span></summary>
+      <p><span lang="fr">Dans T3 Code, gemini-4-neon orchestre les tâches. Je change de fournisseur en cas de refus de quota, dans un nouveau fil.</span><span lang="en">In T3 Code, gemini-4-neon orchestrates tasks. If a provider rejects a request due to quota, I switch providers in a new thread.</span></p>
+      <dl>
+        <dt><span lang="fr">Recherche</span><span lang="en">Research</span></dt><dd>gemini-4-hydrogen → claude-haiku-5-5 → opencode/hy4-flash-free</dd>
+        <dt><span lang="fr">Code courant</span><span lang="en">Routine code</span></dt><dd>claude-sonnet-5-5 ⇄ gpt-6.2-sol</dd>
+        <dt><span lang="fr">Code complexe</span><span lang="en">Complex code</span></dt><dd>claude-opus-5-5 ⇄ gpt-6.3-astra</dd>
+        <dt>Design</dt><dd>gpt-6.3-astra → claude-opus-5-5</dd>
+        <dt>Architecture</dt><dd>claude-opus-5-5 → gpt-6.3-astra</dd>
+        <dt><span lang="fr">Tâches mécaniques</span><span lang="en">Mechanical tasks</span></dt><dd>opencode/deepseek-v4.1-flash-free → zai-glm-5-3-flash-vibe-free</dd>
+        <dt><span lang="fr">Relecture</span><span lang="en">Review</span></dt><dd><span lang="fr">Famille différente de celle de l’auteur, par exemple Claude pour du code OpenAI.</span><span lang="en">A different family from the author’s, such as Claude for OpenAI code.</span></dd>
+      </dl>
     </details>
   </section>
-
-  <section id="skills" class="wrap" aria-labelledby="skills-h">
-    <h2 id="skills-h" class="reveal">Skills</h2>
-    <p class="meta reveal">Select a skill to see which projects on this page use it.</p>
-    <dl class="skills reveal">
-      <div>
-        <dt>Languages</dt>
-        <dd>
-          <button class="sk" type="button" aria-pressed="false" data-use="fgf lol chip nlp crypto trip movielens certam dpt car">Python (pandas, NumPy)</button>
-          <button class="sk" type="button" aria-pressed="false" data-use="fgf certam dpt">SQL</button>
-          <button class="sk" type="button" aria-pressed="false" data-use="dip mern">JavaScript and Node.js</button>
-          <button class="sk" type="button" aria-pressed="false" data-use="movielens">Java</button>
-          <button class="sk" type="button" aria-pressed="false" data-use="sniffer">Rust</button>
-          <button class="sk" type="button" aria-pressed="false" data-use="movielens">CQL and Cypher</button>
-        </dd>
-      </div>
-      <div>
-        <dt>Data</dt>
-        <dd>
-          <button class="sk" type="button" aria-pressed="false" data-use="certam crypto dpt">PostgreSQL</button>
-          <button class="sk" type="button" aria-pressed="false" data-use="certam dpt">TimescaleDB</button>
-          <button class="sk" type="button" aria-pressed="false" data-use="fgf">DuckDB</button>
-          <button class="sk" type="button" aria-pressed="false" data-use="fgf">dbt</button>
-          <button class="sk" type="button" aria-pressed="false" data-use="fgf certam">Parquet</button>
-          <button class="sk" type="button" aria-pressed="false" data-use="movielens">Cassandra</button>
-          <button class="sk" type="button" aria-pressed="false" data-use="movielens">Neo4j</button>
-          <button class="sk" type="button" aria-pressed="false" data-use="mern">MongoDB</button>
-          <span class="sk-plain">Apache Spark (PySpark), Elasticsearch</span>
-        </dd>
-      </div>
-      <div>
-        <dt>Machine learning and AI</dt>
-        <dd>
-          <button class="sk" type="button" aria-pressed="false" data-use="fgf lol nlp trip car">scikit-learn</button>
-          <button class="sk" type="button" aria-pressed="false" data-use="nlp">Hugging Face and BERT</button>
-          <button class="sk" type="button" aria-pressed="false" data-use="nlp chip">LLMs and RAG</button>
-          <button class="sk" type="button" aria-pressed="false" data-use="certam nlp">SHAP</button>
-          <span class="sk-plain">TensorFlow, LIME</span>
-        </dd>
-      </div>
-      <div>
-        <dt>Cloud and MLOps</dt>
-        <dd>
-          <button class="sk" type="button" aria-pressed="false" data-use="crypto nlp movielens dpt templates">Docker</button>
-          <button class="sk" type="button" aria-pressed="false" data-use="fgf lol trip nlp movielens crypto dpt mern">GitHub Actions</button>
-          <button class="sk" type="button" aria-pressed="false" data-use="certam crypto">AWS (S3, Lightsail)</button>
-          <button class="sk" type="button" aria-pressed="false" data-use="crypto nlp">FastAPI</button>
-          <button class="sk" type="button" aria-pressed="false" data-use="nlp">MLflow</button>
-          <button class="sk" type="button" aria-pressed="false" data-use="crypto">Nginx</button>
-          <button class="sk" type="button" aria-pressed="false" data-use="certam dpt">Grafana</button>
-          <button class="sk" type="button" aria-pressed="false" data-use="certam">Linux</button>
-          <span class="sk-plain">Kubernetes (GKE), GCP, Git</span>
-        </dd>
-      </div>
-    </dl>
-    <p class="sk-out" id="skillOut" aria-live="polite"></p>
-  </section>
-
-  <section id="education" class="wrap" aria-labelledby="education-h">
-    <h2 id="education-h" class="reveal">Education</h2>
-    <div class="edu">
-      <div class="ed">
-        <h3>ESILV</h3>
-        <p class="meta">Engineering degree, Data and AI major. Paris La Défense, 2022–2027.</p>
-        <p>CTI-accredited (Master's level, 300 ECTS). Courses include deep learning, MLOps, NLP, LLMs and generative AI, Big Data with Spark, NoSQL databases and data mining.</p>
-      </div>
-      <div class="ed">
-        <h3>Riga Technical University</h3>
-        <p class="meta">Exchange semester. Latvia, January–June 2025.</p>
-        <p>Data science and AI courses, taught in English.</p>
-      </div>
-      <div class="ed">
-        <h3>Languages and certifications</h3>
-        <p class="meta">French (native), English C1 (TOEFL ITP 633/677), German A2.</p>
-        <p>Certified in Scrum and agile methods, and in IBM Data Fundamentals.</p>
-      </div>
-    </div>
-  </section>
 </main>
-
-<footer id="contact" aria-labelledby="contact-h">
+<footer id="contact">
   <div class="wrap">
-    <div>
-      <h2 id="contact-h">Contact</h2>
-      <p>I'm looking for a 6-month internship or a VIE from February 2027, in data engineering, MLOps, machine learning, AI engineering or data science. LinkedIn is the quickest way to reach me.</p>
+    <h2><sup>04</sup>Contact</h2>
+    <p><span lang="fr">Stage de fin d’études de 6 mois chez Aubay (Data Quality Challenge), de février à août 2027. En région parisienne — ouvert aux échanges autour de la Data Engineering, du MLOps, du ML et de l’AI Engineering.</span><span lang="en">6-month end-of-studies internship at Aubay (Data Quality Challenge), from February to August 2027. Based in the Paris region — always glad to connect on Data Engineering, MLOps, ML and AI Engineering.</span></p>
+    <a class="email" href="mailto:clement.vurpillot@gmail.com">clement.vurpillot@gmail.com <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <div class="actions">
+      <a href="https://www.linkedin.com/in/clement-vurpillot/">LinkedIn <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="https://github.com/Oradixx">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="Clement_Vurpillot_CV.pdf" download>CV PDF <svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
     </div>
-    <p class="btns">
-      <a class="btn primary" href="https://www.linkedin.com/in/clement-vurpillot/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> Message me on LinkedIn</a>
-      <a class="btn" href="Clement_Vurpillot_CV.pdf" download>CV (PDF, one page)</a>
-      <a class="btn" href="https://github.com/Oradixx"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg> GitHub</a>
-    </p>
-    <p class="fine">Last updated on 13 November 2026. Hosted on GitHub Pages.</p>
+    <div class="bottom">
+      <strong>Clément Vurpillot</strong>
+      <div class="archives">Archives <a href="archive/simple.html">Simple</a><a href="interactive.html">Interactive</a><a href="react/">React</a><a href="react-night/">React Night</a></div>
+      <a href="#top"><span lang="fr">Haut de page</span><span lang="en">Back to top</span> <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+    </div>
   </div>
 </footer>
-
-<dialog id="tldr" aria-labelledby="tldr-h">
-  <div class="dlg">
-    <div class="dlg-head"><h2 id="tldr-h">The 60-second version</h2><button class="dlg-close" type="button" id="tldrClose">Close</button></div>
-    <dl class="tldr">
-      <dt>Who</dt>
-      <dd>Clément Vurpillot, final-year student in data and AI engineering at ESILV, Paris (engineering degree, Master's level). French, English C1.</dd>
-      <dt>Looking for</dt>
-      <dd>A 6-month internship or a VIE from February 2027, in data engineering, MLOps, machine learning, AI engineering or data science.</dd>
-      <dt>Last job</dt>
-      <dd>Data and AI engineering intern at CERTAM, April–August 2026. I built the vessel telemetry pipeline (CAN bus, AWS S3, PostgreSQL with TimescaleDB) and brought a dashboard's load time down to <mark>30 seconds, from 3 hours</mark>.</dd>
-      <dt>Results</dt>
-      <dd><ul>
-        <li><mark>2nd place</mark> at the NFL Big Data Bowl Paris Side Quest, a hackathon, in a team of 3 (October 2026).</li>
-        <li>LoL Ratings called <mark>65.4&nbsp;%</mark> of 8,566 pro games of the 2026 season correctly; an Elo rating updated after every game called 63.8&nbsp;%.</li>
-      </ul></dd>
-      <dt>Stack</dt>
-      <dd>Python, SQL, PostgreSQL, TimescaleDB, dbt, DuckDB, scikit-learn, Hugging Face, Docker, GitHub Actions, AWS, FastAPI.</dd>
-    </dl>
-    <p class="btns">
-      <a class="btn primary" href="Clement_Vurpillot_CV.pdf" download>CV (PDF, one page)</a>
-      <a class="btn" href="https://www.linkedin.com/in/clement-vurpillot/">Message me on LinkedIn</a>
-    </p>
-  </div>
-</dialog>
-
-<dialog id="pick" aria-labelledby="pick-h">
-  <div class="dlg">
-    <div class="dlg-head"><h2 id="pick-h">Three ways to read this portfolio</h2><button class="dlg-close" type="button" id="pickClose">Close</button></div>
-    <p class="pick-lead">Same person, same projects, same numbers. Pick the one that suits you.</p>
-    <div class="picks">
-      <button class="pick" type="button" id="pickSimple">
-        <svg viewBox="0 0 320 170" aria-hidden="true"><rect width="320" height="170" fill="#f4f5f6"/><rect x="24" y="26" width="120" height="14" rx="2" fill="#1c1b19"/><rect x="24" y="52" width="104" height="5" rx="2" fill="#8f8a80"/><rect x="24" y="64" width="112" height="5" rx="2" fill="#8f8a80"/><rect x="24" y="76" width="80" height="5" rx="2" fill="#8f8a80"/><rect x="24" y="98" width="52" height="16" rx="4" fill="#1c1b19"/><rect x="84" y="98" width="52" height="16" rx="4" fill="#fff" stroke="#cdd1d6"/><path d="M176 30h120" stroke="#3b3a36"/><rect x="176" y="48" width="120" height="8" rx="4" fill="#8f8a80"/><rect x="176" y="68" width="30" height="8" rx="4" fill="#8f8a80"/><rect x="176" y="88" width="46" height="8" rx="4" fill="#8f8a80"/><rect x="252" y="108" width="40" height="8" rx="4" fill="none" stroke="#c2410c" stroke-dasharray="3 2"/><path d="M262 42v84" stroke="#c2410c" stroke-width="1.5"/><path d="M24 140h272" stroke="#e3e5e8"/></svg>
-        <b>Simple</b>
-        <span>Text and figures on one quiet page. The quickest to read, and the one you are on.</span>
-      </button>
-      <a class="pick" href="interactive.html" id="pickInteractive">
-        <svg viewBox="0 0 320 170" aria-hidden="true"><defs><pattern id="pg" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#14163a" stroke-opacity=".09"/></pattern><pattern id="pd" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.7" fill="#14163a"/></pattern></defs><rect width="320" height="170" fill="#eef0f7"/><rect width="320" height="170" fill="url(#pg)"/><rect x="22" y="22" width="150" height="26" fill="url(#pd)"/><rect x="22" y="54" width="196" height="26" fill="url(#pd)"/><rect x="26" y="106" width="78" height="26" rx="8" fill="#14163a"/><rect x="22" y="102" width="78" height="26" rx="8" fill="#ffd43b" stroke="#14163a" stroke-width="2.5"/><g transform="rotate(9 262 62)"><circle cx="262" cy="62" r="32" fill="#ff5d73" stroke="#fff" stroke-width="5"/></g><g transform="rotate(-8 190 124)"><rect x="140" y="104" width="100" height="40" rx="20" fill="#37d6a0" stroke="#fff" stroke-width="5"/></g><g transform="rotate(-12 276 130)"><rect x="252" y="108" width="46" height="46" rx="16" fill="#2b3fe6" stroke="#fff" stroke-width="5"/></g></svg>
-        <b>Interactive</b>
-        <span>The same content with animation, stickers to drag and charts to play with.</span>
-      </a>
-      <a class="pick" href="react/" id="pickReact">
-        <svg viewBox="0 0 320 170" aria-hidden="true"><rect width="320" height="170" fill="#1a1238"/><rect x="20" y="20" width="150" height="16" rx="3" fill="#f4efff"/><rect x="20" y="52" width="150" height="98" rx="12" fill="#2a1f5c" stroke="#f4efff" stroke-width="2.5"/><rect x="34" y="96" width="122" height="7" rx="3.5" fill="#120c2a" stroke="#f4efff" stroke-width="1.5"/><rect x="34" y="96" width="62" height="7" rx="3.5" fill="#22d3ee"/><circle cx="96" cy="99.500" r="8" fill="#e6007a" stroke="#f4efff" stroke-width="2.5"/><rect x="34" y="68" width="80" height="9" rx="2" fill="#ffe600"/><rect x="34" y="120" width="62" height="18" rx="9" fill="#e6007a" stroke="#f4efff" stroke-width="2"/><rect x="188" y="52" width="112" height="98" rx="12" fill="#120c2a" stroke="#f4efff" stroke-width="2.5"/><g transform="rotate(-10 218 88)"><circle cx="218" cy="88" r="17" fill="#ff7a1a" stroke="#fff" stroke-width="4"/></g><g transform="rotate(12 266 104)"><rect x="250" y="88" width="32" height="32" rx="10" fill="#22d3ee" stroke="#fff" stroke-width="4"/></g><g transform="rotate(-6 226 126)"><rect x="206" y="118" width="40" height="18" rx="9" fill="#ffe600" stroke="#fff" stroke-width="4"/></g></svg>
-        <b>React</b>
-        <span>A game built with React: guess my results, earn stickers, sort the projects table, switch between four styles.</span>
-      </a>
-    </div>
-    <p class="pick-fine">Your choice is remembered on this browser, and every version links to the others.</p>
-  </div>
-</dialog>
-
-<script>
-  // the version chooser, shown once per browser; closing it any way keeps the simple version
-  (function () {
-    const d = document.getElementById("pick");
-    const keep = (v) => { try { localStorage.setItem("version", v); } catch (e) {} };
-    let chosen = null;
-    try { chosen = localStorage.getItem("version"); } catch (e) { chosen = "simple"; }
-    document.getElementById("pickSimple").addEventListener("click", () => d.close());
-    document.getElementById("pickClose").addEventListener("click", () => d.close());
-    document.getElementById("pickInteractive").addEventListener("click", () => keep("interactive"));
-    document.getElementById("pickReact").addEventListener("click", () => keep("react"));
-    document.getElementById("pickOpen").addEventListener("click", () => d.showModal());
-    d.addEventListener("close", () => { if (!chosen) keep("simple"); });
-    d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
-    if (!chosen && !location.hash && d.showModal) d.showModal();
-  })();
-</script>
-
+<!-- Both archived React apps and interactive.html fetch this historical snapshot. -->
 <script type="application/json" id="fgfData">{"start":"2026-09-26T22:00Z","unit":"0.1 GW","a":[382,362,343,320,311,310,317,322,332,351,374,394,408,396,384,390,387,394,413,435,435,410,404,402,383,366,349,329,324,342,381,427,445,464,471,481,486,478,486,481,468,461,469,490,476,442,430,425,401,384,365,344,340,353,391,434,458,467,477,480,490,483,488,485,472,466,475,492,476,444,434,432,414,392,374,355,345,354,392,435,459,477,482,487,499,491,492,487,476,466,477,496,478,443,435,430,410,389,369,348,344,355,391,436,462,475,481,489,492,478,475,470,455,447,461,485,471,437,430,428,408,387,369,349,344,355,389,435,458,464,466,466,475,463,460,454,439,440,452,470,458,430,423,420,400,378,358,336,326,327,337,354,370,395,409,421,440,431,424,410,397,393,406,428,418,392,391,395,381,360,341,318,307,305,312,321,335,358,380,393,418,406,401,392,381,381,404,433,424,402,398,397,382,363,345,327,323,340,379,429,452,459,468,472,487,477,480,473,457,455,470,491,473,437,429,424,404,384,366,346,340,354,391,439,459,466,472,484,491,483,487,480,468,462,471,492,470,434,425,419,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,413,391,369,351,348,355,395,439,465,477,485,495,502,487,480,469,455,449,474,498,481,446,440,437,417,396,379,358,351,367,403,448,477,489,495,497,499,487,489,481,462,460,476,496,477,446,443,441,422,396,376,349,337,336,351,370,388,407,422,431,448,435,425,409,394,396,418,445,434,410,411,416,403,380,356,334,326,323,331,343,357,378,397,415,436,430,423,416,401,396,421,460,448,425,418,419,405,386,369,348,344,361,407,462,488,494,495,492,496,484,485,476,459,453,476,511,487,452,443,439,418,401,383,364,360,370,408,457,483,493,500,505,496,488,490,479,461,455,468,508,484,451,441,438,422,397,379,359,353,367,405,455,484,492,496,497,500,486,487,477,462,459,481,514,494,456,444,443,424,405,386,364,359,370,409,458,483,489,490,496,495,481,483,479,463,457,474,504,481,448,439,437,418,398,378,357,352,364,399,450,476,482,482,486,490,476,478,470,450,451,466,491,469,440,435,434,414,395,372,349,340,343,357,373,393,413,427,438,452,442,437,428,411,408,426,454,441,420,420,425,409,391,373,352,341,343,355,368,381,405,428,444,462,449,436,426,411,411,439,481,469,447,445,447,432,414,394,374,372,391,430,481,521,539,546,550,558,542,544,529,508,500,523,562,535,496,484,481,461,440,420,396,389,403,439,487,523,542,545,552,556,542,537,523,503,500,525,558,530,493,483,479,460,443,425,405,397,412,452,497,527,542,548,559,559,551,546,532,516,505,525,571,547,512,503,500,482,461,444,422,417,433,469,516,549,557,569,559,558,544,542,525,502,490,519,559,533,498,492,491,473,455,439,416,410,421,456,499,533,550,560,576,577,566,562,549,526,518,535,566,545,514,508,508,488,468,448,420,408,408,420,441,460,479,495,503,518,507,503,489,480,480,505,534,514,487,485,488,470,441,417,394,377,367,374,386,400,419,441,460,472,484,464,452,443,431,444,489,509,488,468,466,469,459,444,420,396,396,417,463,502,532,547,548,549,558,549,547,537,519,520,559,572,534,499,490,487,469,449,429,411,404,417,456,496,515,521,517,517,528,518,517,507,497,499,538,552,518,486,479,479,462,444,426,406,403,424,466,507,535,538,540,534,538,524,519,509,498,507,552,567,535,503,499,500,485,468,449,427,424,443,484,525,551,552,546,542,542,524,523,514,502,515,557,570,538,506,504,504,492,476,458,440,438,457,496,533,558,560,550,545,545,527,523,512,499,507,544,555,526,500,500,502,487,468,449,423,415,422,441,459,474,490,494,492,502,487,482,471,457,462,498,512,493,472,477,486,479,456,440,417,411,416,427,440,454,470,479,487,502,477,467,461,454,467,517,538,516,494,494,495],"m":[387,365,348,327,317,314,322,328,337,355,377,402,416,409,401,400,390,390,406,426,430,410,402,406,385,371,348,330,327,336,371,428,448,459,467,479,492,478,477,478,467,461,474,489,479,443,431,431,404,384,365,345,344,351,384,433,450,457,468,480,485,480,483,482,474,474,484,501,495,452,437,433,404,388,373,352,349,358,394,438,462,471,478,486,494,487,494,488,476,470,478,493,481,450,437,434,410,388,376,352,346,355,391,435,459,467,478,483,491,485,489,482,466,462,468,486,474,442,432,430,412,392,378,354,347,355,391,434,457,472,481,488,493,487,483,477,461,455,461,479,465,436,429,427,405,382,360,341,330,331,343,359,370,399,410,422,436,422,414,410,402,393,409,430,420,401,399,403,386,364,347,326,314,314,316,328,334,351,373,394,407,396,393,390,385,389,403,434,428,408,402,401,381,365,344,329,323,335,373,428,450,466,471,484,495,489,485,476,465,459,465,492,476,441,430,429,401,383,363,345,342,348,384,434,456,468,476,482,490,483,484,478,467,460,474,493,477,441,433,430,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,411,387,375,348,342,353,390,442,464,479,483,490,498,488,492,481,466,462,472,495,476,438,431,422,413,392,379,354,348,359,394,446,471,489,495,499,514,496,489,478,460,457,475,490,468,439,430,431,404,382,359,340,327,327,341,358,378,397,414,427,444,434,426,407,396,390,406,432,423,400,394,401,387,364,349,328,313,314,320,329,343,370,395,409,430,413,407,398,384,383,405,444,431,410,407,407,398,370,356,337,331,341,380,438,464,474,483,489,500,491,485,472,456,455,468,498,480,447,438,439,411,390,370,352,346,354,386,439,460,469,474,485,495,492,490,484,466,460,475,500,484,447,435,430,414,394,378,355,351,365,404,454,483,492,495,494,499,490,489,481,462,457,474,510,484,451,439,437,420,399,377,360,357,362,401,452,480,490,498,496,499,490,487,475,459,455,467,501,479,446,438,438,420,397,381,358,351,363,401,447,477,486,489,488,491,480,482,470,450,448,465,492,479,443,433,437,422,397,378,352,340,343,353,371,393,412,428,437,449,435,428,416,403,402,418,450,435,414,413,418,415,399,376,348,338,337,346,364,380,399,418,437,453,445,434,425,407,407,429,462,451,436,429,433,417,404,382,363,357,367,413,471,506,518,526,527,531,519,516,504,485,474,495,528,510,475,463,460,439,418,407,382,378,385,419,472,500,508,519,522,528,525,519,506,486,482,504,538,522,490,479,479,462,441,427,405,399,413,447,500,531,545,547,545,559,540,541,527,506,506,526,566,541,508,490,491,465,447,431,412,402,415,448,499,527,544,545,546,547,537,534,514,498,496,514,547,529,492,480,479,458,441,421,405,393,405,444,489,512,525,533,542,548,530,523,514,502,492,508,548,518,491,478,477,473,450,430,409,393,404,407,422,443,460,477,488,501,487,479,470,448,443,466,496,479,460,456,460,448,418,401,395,379,368,372,374,381,398,433,453,471,467,460,448,426,426,449,486,482,470,465,464,463,473,444,419,410,411,436,482,526,570,582,586,586,579,573,561,544,540,551,579,573,550,528,519,503,466,451,438,406,404,421,459,521,545,557,556,556,557,546,538,516,510,523,548,557,533,502,492,490,482,462,446,422,421,442,489,521,550,566,566,564,568,556,551,543,526,531,567,574,550,516,507,503,491,472,448,435,433,446,484,518,555,561,557,555,558,544,537,519,509,517,564,568,537,512,508,508,492,473,453,437,437,452,493,536,578,578,574,568,567,551,540,515,504,511,559,564,544,516,513,533,504,479,467,438,426,437,456,477,497,507,508,509,520,509,494,480,465,478,516,523,511,491,486,495,482,468,454,418,409,413,420,427,439,470,480,491,496,486,462,448,441,446,494,519,507,497,492,505],"r":[385,368,343,321,310,310,316,326,335,354,378,398,420,410,403,400,393,393,409,428,431,407,400,406,380,361,343,325,323,340,377,419,440,455,467,476,484,478,476,477,467,460,472,484,470,436,423,428,403,386,365,345,339,353,387,429,447,458,469,478,489,481,480,480,471,469,482,493,480,446,435,438,412,396,380,357,352,365,401,439,464,477,486,498,507,505,504,500,484,477,489,502,486,453,444,442,415,395,377,357,350,362,399,440,459,468,478,484,489,484,484,479,465,459,470,485,472,438,431,435,407,391,368,347,340,354,389,431,456,466,470,474,478,469,466,460,447,442,452,466,457,427,421,426,401,379,358,335,324,325,337,351,369,389,400,408,422,413,406,401,388,388,400,418,414,391,391,400,382,364,342,318,308,307,315,324,336,356,374,390,408,400,393,387,372,375,394,424,422,398,394,401,382,363,345,325,321,337,377,420,445,462,471,478,481,479,477,472,455,446,461,486,467,432,423,429,400,383,362,341,336,348,386,430,452,463,469,472,480,476,475,467,450,443,461,484,465,431,424,428,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,407,391,373,351,345,357,395,441,463,477,485,491,497,487,482,473,455,449,468,496,480,448,443,445,423,409,387,367,362,373,412,458,483,493,497,501,505,491,483,472,452,454,471,492,476,445,441,441,413,393,370,346,334,336,348,367,386,410,424,432,444,436,425,410,393,394,413,439,431,409,407,415,399,381,358,334,323,321,333,346,361,386,408,421,438,426,415,401,385,387,412,448,441,419,413,422,400,380,361,342,339,356,398,446,472,485,489,494,496,488,482,472,449,447,469,498,478,443,436,437,417,401,383,361,354,368,406,454,474,482,486,494,498,491,486,478,460,454,474,502,483,451,445,439,419,402,383,360,354,365,402,446,475,490,495,502,508,502,497,488,469,461,487,514,489,455,448,447,426,406,385,366,361,372,413,459,483,492,497,500,502,494,490,481,465,459,484,514,491,459,445,451,422,403,385,364,357,370,407,453,479,486,488,490,493,486,484,476,458,457,475,502,482,452,441,448,423,400,379,355,344,345,360,381,401,420,433,440,450,446,435,424,408,410,432,464,454,428,424,434,414,395,372,349,341,340,352,370,387,407,427,441,458,448,435,425,410,409,440,483,477,454,447,455,439,423,402,384,380,401,446,500,530,541,544,546,544,533,523,512,491,486,512,548,526,491,479,481,453,436,413,390,383,397,436,486,513,526,537,542,543,533,523,512,494,488,509,546,523,487,476,478,458,441,420,397,389,405,441,488,521,538,546,552,557,545,534,521,503,496,523,561,539,503,495,496,476,459,435,414,407,421,459,506,537,550,553,557,557,541,529,515,498,493,520,554,532,498,484,488,469,448,426,403,394,409,444,489,519,532,537,545,551,541,534,522,505,507,527,558,535,504,495,500,480,460,437,413,401,404,416,433,458,481,494,505,516,510,498,481,464,466,487,517,498,470,464,472,460,437,429,420,388,373,372,378,385,401,420,442,463,480,473,461,448,431,426,456,500,488,464,459,468,454,437,415,395,392,414,457,499,528,546,547,552,558,549,543,535,518,518,554,567,529,493,486,493,473,459,437,413,407,426,464,505,529,544,539,537,537,528,526,519,502,509,545,555,518,487,479,487,464,451,428,407,403,424,462,501,534,553,550,552,554,545,538,521,510,518,562,574,543,515,508,513,494,477,456,440,437,454,497,538,566,574,570,566,567,552,543,535,520,527,575,582,548,518,515,520,494,481,463,443,442,466,509,550,577,579,571,564,560,541,528,519,506,524,565,571,542,516,515,524,501,486,463,439,430,438,456,467,486,501,503,502,508,495,479,462,454,476,519,533,512,493,495,510,489,474,448,426,418,427,443,447,461,480,492,500,512,497,482,471,463,483,534,553,530,507,505,514],"n":[387,365,346,325,314,313,320,328,338,354,378,402,414,403,399,394,384,387,406,427,429,410,397,403,386,364,346,327,324,342,378,424,444,456,464,470,475,466,468,462,451,449,465,482,470,437,428,424,403,382,363,343,337,350,388,431,449,457,464,470,478,468,468,467,455,452,467,483,474,439,427,421,400,382,364,344,340,353,388,428,450,459,466,477,487,479,480,481,470,464,481,491,478,446,433,430,409,388,370,348,344,356,390,435,455,462,473,479,488,483,486,481,470,467,477,488,478,443,433,428,408,389,369,349,343,356,392,435,454,461,470,480,488,478,474,474,464,465,470,475,469,440,432,426,403,379,360,338,329,328,338,353,369,392,407,419,437,421,416,411,403,393,417,425,422,400,396,397,382,362,343,320,311,310,317,322,332,348,370,394,408,396,392,390,387,394,413,435,435,410,404,402,383,366,349,329,324,342,381,427,449,464,471,481,486,478,486,481,468,461,469,490,476,442,430,425,405,384,365,344,340,353,391,434,458,467,477,483,490,483,488,485,472,466,475,492,476,444,434,432,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,410,389,369,348,344,355,391,436,462,475,481,489,492,478,475,470,455,447,461,485,471,437,430,428,408,387,369,349,344,355,389,435,458,464,466,468,475,463,460,454,439,440,452,470,458,430,423,420,400,378,358,336,326,327,337,354,370,395,409,421,440,431,424,410,397,393,406,428,418,392,391,395,381,360,341,318,307,305,312,321,335,358,380,396,418,406,401,392,381,381,404,433,424,402,398,397,382,363,345,327,323,340,379,429,452,459,468,474,487,477,480,473,457,455,470,491,473,437,429,424,404,384,366,346,340,354,391,439,459,466,472,484,491,483,487,480,468,462,471,492,470,434,425,419,399,384,365,346,341,352,385,432,458,479,489,497,509,494,493,483,467,462,484,505,477,442,434,429,413,391,369,351,348,355,395,439,465,477,485,495,502,487,480,469,455,449,474,498,481,446,440,437,417,396,379,358,351,367,403,448,477,489,495,497,499,487,489,481,462,460,476,496,477,446,443,441,422,396,376,349,337,336,351,370,388,407,422,433,448,435,425,409,394,396,418,445,434,410,411,416,403,380,356,334,326,323,331,343,357,378,397,415,436,430,423,416,401,396,421,460,448,425,418,419,405,386,369,348,344,361,407,462,488,494,495,492,496,484,485,476,459,453,476,511,487,452,443,439,418,401,383,364,360,370,408,457,483,493,500,497,497,488,490,479,461,455,468,508,484,451,441,438,422,397,379,359,353,367,405,455,484,492,496,497,500,486,487,477,462,459,481,514,494,456,444,443,424,405,386,364,359,370,409,458,483,489,491,496,495,481,483,479,463,457,474,504,481,448,439,437,418,398,378,357,352,364,399,450,476,482,482,486,490,476,478,470,450,451,466,491,469,440,435,434,414,395,372,349,340,343,357,373,393,414,427,438,452,442,437,428,411,408,426,454,441,420,420,425,409,391,373,352,341,343,355,368,381,405,428,444,462,449,436,426,411,411,439,481,469,447,445,447,432,414,394,374,372,391,430,481,521,539,547,550,558,542,544,529,508,500,523,562,535,496,484,481,461,440,420,396,389,403,439,487,523,542,546,552,556,542,537,523,503,500,525,558,530,493,483,479,460,443,425,405,397,412,452,497,527,542,549,559,559,551,546,532,516,505,525,571,547,512,503,500,482,461,444,422,417,433,469,516,549,557,557,559,558,544,542,525,502,490,519,559,533,498,492,491,473,455,439,416,410,421,456,499,533,550,563,576,577,566,562,549,526,518,535,566,545,514,508,508,488,468,448,420,408,408,420,441,460,479,495,503,518,507,503,489,480,480,505,534,514,487,485,488,468,441,429,417,377,367,374,386,400,419,449,460,472,484,464,452,443,431,444,489,509,488,468,466,469]}</script>
-<script>
-(function () {
-  "use strict";
-  const NS = "http://www.w3.org/2000/svg";
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const $ = (id) => document.getElementById(id);
-  function svg(tag, attrs, parent) {
-    const e = document.createElementNS(NS, tag);
-    for (const k in attrs) e.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(e);
-    return e;
-  }
-  function html(tag, attrs, parent, text) {
-    const e = document.createElement(tag);
-    for (const k in attrs) e.setAttribute(k, attrs[k]);
-    if (text !== undefined) e.textContent = text;
-    if (parent) parent.appendChild(e);
-    return e;
-  }
-  function onVisible(el, cb, threshold) {
-    if (!("IntersectionObserver" in window)) { cb(); return; }
-    const io = new IntersectionObserver((es) => {
-      if (es.some((e) => e.isIntersecting)) { io.disconnect(); cb(); }
-    }, { threshold: threshold || 0.2 });
-    io.observe(el);
-  }
-
-  // ---------- theme toggle: the button names the theme it switches to ----------
-  (function () {
-    const root = document.documentElement, btn = $("themeBtn");
-    const current = () => root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    const label = () => {
-      const next = current() === "dark" ? "light" : "dark";
-      btn.textContent = next === "dark" ? "Dark" : "Light";
-      btn.setAttribute("aria-label", "Switch to the " + next + " theme");
-    };
-    label();
-    btn.addEventListener("click", () => {
-      const next = current() === "dark" ? "light" : "dark";
-      root.dataset.theme = next;
-      try { localStorage.setItem("theme", next); } catch (e) {}
-      label();
-    });
-    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", label);
-  })();
-
-  // ---------- reveal on scroll, and the nav link of the section in view ----------
-  (function () {
-    const items = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window) || reduced) items.forEach((e) => e.classList.add("in"));
-    else {
-      const io = new IntersectionObserver((es) => es.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-      }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-      items.forEach((e) => io.observe(e));
-    }
-    const links = Array.from(document.querySelectorAll("nav a[href^='#']"));
-    const targets = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-    function spy() {
-      const y = window.scrollY + window.innerHeight * 0.35;
-      let cur = null;
-      targets.forEach((t) => { if (t.getBoundingClientRect().top + window.scrollY <= y) cur = t; });
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = targets[targets.length - 1];
-      links.forEach((a) => {
-        if (cur && a.getAttribute("href") === "#" + cur.id) a.setAttribute("aria-current", "true");
-        else a.removeAttribute("aria-current");
-      });
-    }
-    let ticking = false;
-    window.addEventListener("scroll", () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => { spy(); ticking = false; });
-    }, { passive: true });
-    spy();
-  })();
-
-  // ---------- data: France Grid Forecast, one value per hour, in tenths of GW ----------
-  const D = JSON.parse($("fgfData").textContent);
-  const t0 = Date.parse(D.start), N = D.a.length;
-  const fmtDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" });
-  const fmtDay = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", weekday: "short", day: "numeric", month: "short" });
-  const fmtHour = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" });
-  const time = (i) => new Date(t0 + i * 3600e3);
-  const dayOf = Array.from({ length: N }, (_, i) => fmtDate.format(time(i)));
-  const SER = [
-    { k: "a", name: "Consumed", cls: "a" },
-    { k: "m", name: "My forecast", cls: "m" },
-    { k: "r", name: "RTE forecast", cls: "r" },
-    { k: "n", name: "Naive baseline", cls: "n" },
-  ];
-  function mape(idx, k) {
-    let s = 0, c = 0;
-    idx.forEach((i) => { const a = D.a[i], v = D[k][i]; if (a != null && v != null) { s += Math.abs(a - v) / a; c++; } });
-    return c ? s / c * 100 : null;
-  }
-  const days = [...new Set(dayOf)];
-  const hoursOf = {};
-  dayOf.forEach((d, i) => { (hoursOf[d] = hoursOf[d] || []).push(i); });
-  const addDays = (d, n) => { const x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
-  const utcLabel = (d, o) => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", Object.assign({ timeZone: "UTC" }, o)).replace("Sept", "Sep");
-  const mondays = days.filter((d) => new Date(d + "T12:00:00Z").getUTCDay() === 1 && days.includes(addDays(d, 6)));
-
-  // ---------- a small line chart: crosshair, tooltip, arrow keys ----------
-  function lineChart(opt) {
-    const box = opt.box, tip = html("div", { class: "tip", "aria-hidden": "true" });
-    let pos = -1, animate = !reduced, drawn = false;
-    function draw() {
-      drawn = true;
-      box.textContent = "";
-      box.appendChild(tip);
-      tip.classList.remove("on");
-      const W = Math.max(260, box.clientWidth), H = opt.height(W);
-      const m = { l: 46, r: 10, t: 12, b: 26 };
-      const n = opt.n(), xs = (i) => m.l + (n === 1 ? 0 : i / (n - 1)) * (W - m.l - m.r);
-      const [y0, y1, step] = opt.domain();
-      const ys = (v) => m.t + (1 - (v - y0) / (y1 - y0)) * (H - m.t - m.b);
-      const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, height: H, "aria-hidden": "true" }, box);
-      for (let v = y0; v <= y1 + 1e-9; v += step) {
-        svg("line", { class: "gridl", x1: m.l, x2: W - m.r, y1: ys(v), y2: ys(v) }, root);
-        svg("text", { class: "axis", x: m.l - 8, y: ys(v) + 4, "text-anchor": "end" }, root).textContent = opt.yFmt(v);
-      }
-      opt.xTicks(W, n).forEach(([i, label]) => {
-        svg("line", { class: "gridl", x1: xs(i), x2: xs(i), y1: m.t, y2: H - m.b }, root);
-        svg("text", { class: "axis", x: xs(i) + 4, y: H - 8 }, root).textContent = label;
-      });
-      const id = "clip-" + box.id;
-      const clipRect = svg("rect", { x: 0, y: 0, width: animate ? 0 : W, height: H }, svg("clipPath", { id }, svg("defs", {}, root)));
-      const lines = svg("g", { "clip-path": `url(#${id})` }, root);
-      const ser = opt.series();
-      ser.forEach((s) => {
-        if (!s.on) return;
-        let d = "", pen = false;
-        for (let i = 0; i < n; i++) {
-          const v = s.v(i);
-          if (v == null) { pen = false; continue; }
-          d += (pen ? "L" : "M") + xs(i).toFixed(1) + " " + ys(v).toFixed(1);
-          pen = true;
-        }
-        svg("path", { class: "s s-" + s.cls, d }, lines);
-      });
-      if (opt.gaps) opt.gaps().forEach(([i, label]) => {
-        svg("text", { class: "gap-label", x: xs(i), y: m.t + 12, "text-anchor": "middle" }, root).textContent = label;
-      });
-      if (animate) {
-        const start = performance.now(), dur = 1400;
-        (function frame(now) {
-          const k = Math.max(0, Math.min(1, (now - start) / dur)), e = 1 - Math.pow(1 - k, 3);
-          clipRect.setAttribute("width", (W * e).toFixed(1));
-          if (k < 1) requestAnimationFrame(frame);
-        })(start);
-        animate = false;
-      }
-      const cross = svg("g", { visibility: "hidden" }, root);
-      const cl = svg("line", { class: "cross", y1: m.t, y2: H - m.b }, cross);
-      const dots = ser.map((s) => svg("circle", { class: "hdot f-" + s.cls, r: 4.5 }, cross));
-      function show(i, fromKey) {
-        i = Math.max(0, Math.min(n - 1, i)); pos = i;
-        cross.setAttribute("visibility", "visible");
-        cl.setAttribute("x1", xs(i)); cl.setAttribute("x2", xs(i));
-        tip.textContent = "";
-        html("div", { class: "t" }, tip, opt.title(i));
-        const read = [opt.title(i)];
-        ser.forEach((s, j) => {
-          const v = s.v(i);
-          if (!s.on || v == null) { dots[j].setAttribute("visibility", "hidden"); return; }
-          dots[j].setAttribute("visibility", "visible");
-          dots[j].setAttribute("cx", xs(i)); dots[j].setAttribute("cy", ys(v));
-          const r = html("div", { class: "tr" }, tip);
-          html("i", { class: "key k-" + s.cls }, r);
-          html("b", {}, r, opt.vFmt(v));
-          html("span", {}, r, s.name);
-          read.push(s.name + " " + opt.vFmt(v));
-        });
-        tip.classList.add("on");
-        const tw = tip.offsetWidth, x = xs(i);
-        tip.style.left = (x + 14 + tw > W ? Math.max(0, x - 14 - tw) : x + 14) + "px";
-        tip.style.top = m.t + "px";
-        if (fromKey && opt.live) opt.live.textContent = read.join(", ");
-      }
-      function hide() { cross.setAttribute("visibility", "hidden"); tip.classList.remove("on"); }
-      const read = (e) => {
-        const r = root.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width;
-        show(Math.round((x - m.l) / (W - m.l - m.r) * (n - 1)));
-      };
-      root.addEventListener("pointermove", read);
-      root.addEventListener("pointerdown", read); // a tap reads the values on touch screens
-      root.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hide(); });
-      box.onkeydown = (e) => {
-        const step = { ArrowRight: 1, ArrowLeft: -1, PageDown: opt.page, PageUp: -opt.page }[e.key];
-        if (step) { e.preventDefault(); show(pos < 0 ? 0 : pos + step, true); }
-        else if (e.key === "Home") { e.preventDefault(); show(0, true); }
-        else if (e.key === "End") { e.preventDefault(); show(n - 1, true); }
-      };
-      box.onblur = hide;
-    }
-    if ("ResizeObserver" in window) {
-      let w = box.clientWidth, raf = 0;
-      new ResizeObserver(() => {
-        if (!drawn || box.clientWidth === w) return;
-        w = box.clientWidth; cancelAnimationFrame(raf); raf = requestAnimationFrame(draw);
-      }).observe(box);
-    }
-    return { draw, replay: () => { animate = !reduced; draw(); } };
-  }
-
-  // ---------- France Grid Forecast: one week of hourly forecasts, week chosen by the reader ----------
-  (function () {
-    const on = { a: true, m: true, r: true, n: true };
-    let idx = [];
-    const weeksBox = $("fgfWeeks"), legend = $("fgfLegend");
-    function setWeek(k) {
-      const start = mondays[k], end = addDays(start, 6);
-      idx = []; dayOf.forEach((d, i) => { if (d >= start && d <= end) idx.push(i); });
-      weeksBox.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", String(j === k)));
-      legend.querySelectorAll("button").forEach((b) => {
-        const v = b.dataset.k === "a" ? null : mape(idx, b.dataset.k);
-        b.querySelector(".val").textContent = v == null ? "" : v.toFixed(1) + " % error";
-      });
-    }
-    mondays.forEach((d, k) => {
-      const b = html("button", { type: "button", "aria-pressed": "false" }, weeksBox, utcLabel(d, { day: "numeric", month: "short" }));
-      b.setAttribute("aria-label", "Week of " + b.textContent);
-      b.addEventListener("click", () => { setWeek(k); chart.replay(); });
-    });
-    SER.forEach((s) => {
-      const b = html("button", { type: "button", "aria-pressed": "true", "data-k": s.k }, legend);
-      html("i", { class: "key k-" + s.cls, "aria-hidden": "true" }, b);
-      html("span", {}, b, s.name);
-      b.appendChild(document.createTextNode(" "));
-      html("span", { class: "val" }, b);
-      b.addEventListener("click", () => {
-        if (on[s.k] && Object.values(on).filter(Boolean).length === 1) return;
-        on[s.k] = !on[s.k]; b.setAttribute("aria-pressed", String(on[s.k])); chart.draw();
-      });
-    });
-    setWeek(mondays.length - 1);
-    const chart = lineChart({
-      box: $("fgfPlot"), live: $("fgfLive"), page: 24,
-      height: (W) => W < 520 ? 230 : 300,
-      n: () => idx.length,
-      series: () => SER.map((s) => Object.assign({}, s, { on: on[s.k], v: (i) => { const x = D[s.k][idx[i]]; return x == null ? null : x / 10; } })),
-      domain: () => {
-        let lo = Infinity, hi = -Infinity;
-        idx.forEach((i) => SER.forEach((s) => { const v = D[s.k][i]; if (v != null) { lo = Math.min(lo, v / 10); hi = Math.max(hi, v / 10); } }));
-        const step = hi - lo > 24 ? 10 : 5;
-        return [Math.floor(lo / step) * step, Math.ceil(hi / step) * step, step];
-      },
-      yFmt: (v) => v + " GW",
-      vFmt: (v) => v.toFixed(1) + " GW",
-      title: (i) => fmtDay.format(time(idx[i])) + ", " + fmtHour.format(time(idx[i])),
-      xTicks: (W, n) => {
-        const t = [];
-        idx.forEach((i, j) => { if (j === 0 || dayOf[i] !== dayOf[idx[j - 1]]) t.push([j, fmtDay.format(time(i)).split(" ").slice(0, W < 560 ? 1 : 2).join(" ")]); });
-        return t.filter((x) => x[0] < n - 10);
-      },
-    });
-    onVisible($("fgfFig"), () => chart.draw());
-  })();
-
-  // ---------- France Grid Forecast: daily errors as a table ----------
-  (function () {
-    const t = html("table", {}, $("fgfTable"));
-    const hr = html("tr", {}, html("thead", {}, t));
-    ["Day", "My forecast", "RTE", "Naive"].forEach((h) => html("th", { scope: "col" }, hr, h));
-    const tb = html("tbody", {}, t);
-    for (let d = days[0]; d <= days[days.length - 1]; d = addDays(d, 1)) {
-      const h = hoursOf[d] || [], full = h.length >= 23 && h.every((i) => D.a[i] != null);
-      const r = html("tr", {}, tb);
-      html("td", {}, r, utcLabel(d, { weekday: "short", day: "numeric", month: "short" }));
-      ["m", "r", "n"].forEach((k) => html("td", {}, r, full ? mape(h, k).toFixed(1) + " %" : "run missed"));
-    }
-  })();
-
-  // ---------- dot plots ----------
-  function slideDots(box) { box.querySelectorAll(".dot[data-x]").forEach((d) => { d.style.left = d.dataset.x; }); }
-  (function () { // LoL Ratings: share of games called correctly
-    const box = $("lolDots"), lo = 58, hi = 67;
-    const p = (v) => ((v - lo) / (hi - lo) * 100).toFixed(2) + "%";
-    [
-      { label: "Kills, deaths and assists (KDA)", v: 60.3, c: "n" },
-      { label: "Elo per team, updated after every game", v: 63.8, c: "r" },
-      { label: "Elo per player, updated after every game", v: 63.8, c: "r" },
-      { label: "LoL Ratings 3.0, retrained monthly", v: 65.4, c: "m" },
-    ].forEach((r, j) => {
-      html("span", { class: "lab" }, box, r.label);
-      const trk = html("span", { class: "trk" }, box);
-      const d = html("span", { class: "dot d-" + r.c }, trk);
-      d.style.left = p(lo); d.style.setProperty("--d", (j * 0.12).toFixed(2) + "s"); d.dataset.x = p(r.v);
-      html("span", { class: "num" }, box, r.v.toFixed(1) + " %");
-    });
-    html("span", { class: "fill" }, box);
-    const ax = html("span", { class: "ax" }, box);
-    [58, 60, 62, 64, 66].forEach((t) => { const s = html("span", {}, ax, t + " %"); s.style.left = p(t); });
-    slideDots(box);
-  })();
-  (function () { // NLP: baseline vs embeddings
-    const box = $("nlpDots");
-    [{ label: "Accuracy", a: 0.52, b: 0.54, lo: 0.40, hi: 0.60, f: (v) => Math.round(v * 100) + " %" },
-     { label: "Macro F1", a: 0.43, b: 0.46, lo: 0.30, hi: 0.50, f: (v) => v.toFixed(2) }].forEach((r, j) => {
-      const p = (v) => ((v - r.lo) / (r.hi - r.lo) * 100).toFixed(2) + "%";
-      html("span", { class: "lab" }, box, r.label);
-      const trk = html("span", { class: "trk" }, box);
-      const ln = html("span", { class: "link grow" }, trk);
-      ln.style.left = p(r.a); ln.style.width = `calc(${p(r.b)} - ${p(r.a)})`; ln.style.setProperty("--d", ".6s");
-      const d0 = html("span", { class: "dot d-n" }, trk); d0.style.left = p(r.a);
-      const d = html("span", { class: "dot d-m" }, trk);
-      d.style.left = p(r.a); d.style.setProperty("--d", (0.2 + j * 0.15) + "s"); d.dataset.x = p(r.b);
-      html("span", { class: "num" }, box, r.f(r.a) + " vs " + r.f(r.b));
-      html("span", { class: "fill" }, box);
-      const ax = html("span", { class: "ax" }, box);
-      [r.lo, (r.lo + r.hi) / 2, r.hi].forEach((t) => { const s = html("span", {}, ax, r.f(t)); s.style.left = p(t); });
-      html("span", { class: "fill" }, box);
-    });
-    slideDots(box);
-  })();
-
-  // ---------- chip: pressure with and without a chip, and what a longer chip costs ----------
-  (function () {
-    function pairs(box, rows) {
-      rows.forEach((r, j) => {
-        const p = (v) => ((v - r.lo) / (r.hi - r.lo) * 100).toFixed(2) + "%";
-        html("span", { class: "lab" }, box, r.label);
-        const trk = html("span", { class: "trk" }, box);
-        const ln = html("span", { class: "link grow" }, trk);
-        const left = Math.min(r.a, r.b), right = Math.max(r.a, r.b);
-        ln.style.left = p(left); ln.style.width = `calc(${p(right)} - ${p(left)})`; ln.style.setProperty("--d", ".6s");
-        const d0 = html("span", { class: "dot d-n" }, trk); d0.style.left = p(r.a);
-        const d = html("span", { class: "dot d-m" }, trk);
-        d.style.left = p(r.a); d.style.setProperty("--d", (0.2 + j * 0.15) + "s"); d.dataset.x = p(r.b);
-        html("span", { class: "num" }, box, r.num);
-        if (r.axis) {
-          html("span", { class: "fill" }, box);
-          const ax = html("span", { class: "ax" }, box);
-          [r.lo, (r.lo + r.hi) / 2, r.hi].forEach((t) => { const s = html("span", {}, ax, r.f(t)); s.style.left = p(t); });
-          html("span", { class: "fill" }, box);
-        }
-      });
-      slideDots(box);
-    }
-    const pct = (v) => v.toFixed(0) + " %";
-    pairs($("chipType"), [
-      { label: "In-line tight end", a: 12.8, b: 10.2, lo: 6, hi: 14, num: "10.2 %", f: pct },
-      { label: "Running back", a: 12.8, b: 10.1, lo: 6, hi: 14, num: "10.1 %", f: pct },
-      { label: "Slot or wide receiver", a: 12.8, b: 12.3, lo: 6, hi: 14, num: "12.3 %", f: pct, axis: true },
-    ]);
-    pairs($("chipTime"), [
-      { label: "Rusher's pressure", a: 12.9, b: 8.5, lo: 6, hi: 14, num: "12.9 to 8.5 %", f: pct, axis: true },
-      { label: "Leaves for his route", a: 1.5, b: 2.2, lo: 1, hi: 2.5, num: "1.50 to 2.20 s", f: (v) => v.toFixed(1) + " s", axis: true },
-    ]);
-  })();
-
-  // ---------- CERTAM pipeline: frames travel through the stages a few times (under 5 s), then stop ----------
-  (function () {
-    const pipe = $("pipe");
-    const run = () => { pipe.classList.remove("run"); void pipe.offsetWidth; pipe.classList.add("run"); };
-    $("pipeReplay").addEventListener("click", run);
-    if (reduced) $("pipeReplay").hidden = true; else onVisible(pipe, run, 0.5);
-  })();
-
-  // ---------- timeline: positions from the month strings ----------
-  (function () {
-    const from = Date.UTC(2022, 8, 1), to = Date.UTC(2027, 8, 1);
-    const pct = (y, m) => (Date.UTC(y, m, 1) - from) / (to - from) * 100;
-    document.querySelectorAll("#timeline .tl-seg").forEach((seg, j) => {
-      const [y1, m1] = seg.dataset.from.split("-").map(Number), [y2, m2] = seg.dataset.to.split("-").map(Number);
-      const a = pct(y1, m1 - 1), b = pct(y2, m2);
-      seg.style.left = a + "%"; seg.style.width = Math.max(1, b - a) + "%";
-      seg.style.setProperty("--d", (j * 0.12) + "s");
-    });
-    const axis = $("tlAxis");
-    for (let y = 2023; y <= 2027; y++) { const s = html("span", {}, axis, String(y)); s.style.left = pct(y, 0) + "%"; }
-    // today comes from the reader's clock, kept inside the axis range
-    const now = new Date(), nowPct = Math.min(100, Math.max(0, pct(now.getUTCFullYear(), now.getUTCMonth()) + 100 / 60 * (now.getUTCDate() - 1) / 31));
-    document.querySelectorAll("#timeline .tl-track").forEach((t) => {
-      const l = html("span", { class: "tl-today", "aria-hidden": "true" }, t);
-      l.style.left = nowPct + "%";
-    });
-    const lab = html("span", { class: "tl-now" }, axis, "Today, " + now.toLocaleDateString("en-GB", { month: "short", year: "numeric" }).replace("Sept", "Sep"));
-    lab.style.left = nowPct + "%";
-  })();
-
-  // ---------- the 60-second summary (native dialog: focus is kept inside, Escape closes it) ----------
-  (function () {
-    const dlg = $("tldr");
-    if (!dlg || typeof dlg.showModal !== "function") { $("tldrOpen").hidden = true; return; }
-    $("tldrOpen").addEventListener("click", () => dlg.showModal());
-    $("tldrClose").addEventListener("click", () => dlg.close());
-    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
-  })();
-
-  // ---------- skills: which projects on this page use it ----------
-  (function () {
-    const out = $("skillOut"), btns = document.querySelectorAll(".sk");
-    btns.forEach((b) => b.addEventListener("click", () => {
-      const was = b.getAttribute("aria-pressed") === "true";
-      btns.forEach((x) => x.setAttribute("aria-pressed", "false"));
-      document.querySelectorAll(".hl").forEach((e) => e.classList.remove("hl"));
-      out.textContent = "";
-      if (was) return;
-      b.setAttribute("aria-pressed", "true");
-      html("strong", {}, out, b.textContent + ": ");
-      const ids = b.dataset.use.split(" ");
-      ids.forEach((id, j) => {
-        const el = document.querySelector(`[data-id="${id}"]`);
-        if (!el) return;
-        if (!el.id) el.id = id;
-        el.classList.add("hl");
-        html("a", { href: "#" + el.id }, out, el.querySelector("h3, h4").textContent.trim());
-        out.appendChild(document.createTextNode(j < ids.length - 1 ? ", " : "."));
-      });
-    }));
-  })();
-})();
-</script>
 </body>
 </html>

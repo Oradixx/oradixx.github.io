@@ -1,5 +1,15 @@
-# Local Claude Code tooling (impeccable skill, its 22 MB engine binary and local hooks): not published by GitHub Pages
+# Local agent tooling (impeccable skills, agents and local hooks): not published by GitHub Pages
+.agent/
+.agents/
 .claude/
+.codex/
+.gemini/
+.kiro/
+.opencode/
+.vibe/
+.github/agents/
+.github/hooks/
+.github/skills/
 
 # Impeccable product brief: kept local, not published by GitHub Pages
 PRODUCT.md

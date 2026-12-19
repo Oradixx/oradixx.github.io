@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <link rel="expect" href="#main" blocking="render">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08232d">
+  <title>Marée — Clément Vurpillot</title>
+  <meta name="description" content="Portfolio de Clément Vurpillot, élève-ingénieur Data et IA à l’ESILV. Projets publics, Software Factory et parcours.">
+  <link rel="icon" href="assets/wave.svg">
+  <link rel="preload" href="assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/maree.css">
+  <script type="module" src="assets/maree.js"></script>
+  <link rel="stylesheet" href="../assets/style-strip.css">
+</head>
+<body id="top">
+<a class="skip" href="#main" data-en="Skip to content">Aller au contenu</a>
+<style-strip current="maree"></style-strip>
+<script src="../assets/style-strip.js"></script>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+</svg>
+<header class="wrap">
+  <a class="brand" href="#top"><img src="assets/wave.svg" width="46" height="46" alt="">Oradixx</a>
+  <nav>
+    <a href="#projects" data-en="Projects">Projets</a>
+    <a href="#factory">Software Factory</a>
+    <a href="#profile" data-en="Background">Parcours</a>
+  </nav>
+  <div class="langs"><button lang="fr">FR</button> / <button lang="en">EN</button></div>
+  <a class="contact" href="#contact">Contact <svg aria-hidden="true"><use href="#out"/></svg></a>
+</header>
+<main id="main">
+  <section class="opening" aria-labelledby="name">
+    <div class="scene">
+      <canvas id="sea" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <h1 id="name">Clément<br>Vurpillot</h1>
+        <p class="role" data-en="Data &amp; AI engineering student at ESILV">Élève-ingénieur Data &amp; IA à l’ESILV</p>
+        <p data-en="End-of-studies internship at Aubay — Data Quality Challenge (Feb – Aug 2027, 6 months).">Stage de fin d’études chez Aubay — Data Quality Challenge (fév. – août 2027, 6 mois).</p>
+        <div class="actions">
+          <a class="primary" href="#projects"><span data-en="Explore projects">Voir mes projets</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+          <a href="../Clement_Vurpillot_CV.pdf"><span data-en="Résumé PDF">CV PDF</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap player">
+      <button id="play" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg></button>
+      <div><a id="forecast" href="#projects">France Grid Forecast <svg aria-hidden="true"><use href="#out"/></svg></a>
+        <div class="caption" data-en="The wave rises with French power demand.">La vague suit la consommation électrique française.</div>
+      </div>
+      <div class="scrub" hidden>
+        <svg id="plot" viewBox="0 0 670 50" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+        <input id="hour" type="range" min="0" step="1" value="0" aria-label="Heure">
+      </div>
+      <div class="numbers" hidden><span class="date"></span><strong id="power"></strong></div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="projects">
+    <h2 data-en="Projects">Projets</h2>
+    <div class="filters"></div>
+    <div class="catalog">
+      <div id="list"></div>
+      <article id="project" aria-live="polite">
+        <svg id="print" viewBox="0 0 540 190" aria-hidden="true"></svg>
+        <h3></h3><p></p><div class="tech"></div><div class="actions"></div>
+      </article>
+    </div>
+    <noscript><a href="https://github.com/Oradixx">GitHub</a></noscript>
+  </section>
+
+  <section id="factory">
+    <div class="wrap block">
+      <h2>Software Factory</h2>
+      <p data-en="I use T3 Code to coordinate coding assistants. Pick a device or follow a task through my setup.">Je coordonne mes assistants de développement dans T3 Code. Choisissez un appareil ou suivez le trajet d’une tâche.</p>
+      <div class="factory-layout">
+        <div class="network">
+          <svg viewBox="0 0 500 320" aria-hidden="true">
+            <defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="currentColor" opacity=".27"/></pattern></defs>
+            <rect width="500" height="320" fill="url(#dots)"/>
+            <path d="M85 92h106q22 0 22 22v24q0 22 22 22h160M85 233h106q22 0 22-22v-29q0-22 22-22" stroke="currentColor" fill="none" stroke-dasharray="4 5"/>
+            <path class="route" d="M125 92h66q22 0 22 22v24q0 22 22 22h125"/>
+            <path class="route" d="M125 233h66q22 0 22-22v-29q0-22 22-22h125"/>
+          </svg>
+          <button><svg viewBox="0 0 48 36" aria-hidden="true"><rect x="6" y="3" width="36" height="25" rx="3"/><path d="M2 32h44M18 10l5 5-5 5m7 0h6"/></svg>Mac M5<small data-en="24 GB RAM">24 Go RAM</small></button>
+          <button><svg viewBox="0 0 48 36" aria-hidden="true"><rect x="14" y="1" width="20" height="34" rx="5"/><path d="M21 5h6m-6 26h6"/></svg>iPhone<small>T3 Connect</small></button>
+          <button><svg viewBox="0 0 48 36" aria-hidden="true"><rect x="6" y="4" width="36" height="12" rx="3"/><rect x="6" y="20" width="36" height="12" rx="3"/><path d="M11 10h4m-4 16h4m8-16h13M23 26h13"/></svg>InstaBox<small data-en="Linux VM">VM Linux</small></button>
+        </div>
+        <div class="walk">
+          <div class="modes">
+            <button data-en="Over 50 lines">Plus de 50 lignes</button><button>Local</button><button data-en="Privacy">Confidentialité</button>
+          </div>
+          <div class="progress" aria-hidden="true"></div>
+          <div class="explain" aria-live="polite"><h3></h3><p></p></div>
+          <button id="step"></button>
+        </div>
+      </div>
+      <a class="source" href="https://github.com/Oradixx/my-software-factory"><span data-en="Read the setup on GitHub">Voir la configuration sur GitHub</span> <svg aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+  </section>
+
+  <section class="wrap block" id="profile">
+    <h2 data-en="Background">Parcours</h2>
+    <div class="history">
+      <article><span class="date">02 – 08/2027</span><h3>Aubay</h3><div><b data-en="Data Quality Challenge · End-of-studies internship (6 months)">Data Quality Challenge · Stage de fin d’études (6 mois)</b>
+        <p data-en="Confirmed six-month end-of-studies internship, from February to August 2027.">Stage de fin d’études validé de six mois, de février à août 2027.</p></div></article>
+      <article><span class="date">04 – 08/2026</span><h3>CERTAM</h3><div><b>Data &amp; AI Engineering Intern · Rouen</b>
+        <p data-en="I built a pipeline for marine engine telemetry, from the CAN bus to TimescaleDB via AWS S3 and Python. SQL materialized views cut dashboard load time from three hours to 30 seconds.">J’ai construit un pipeline de télémétrie pour moteurs de navires, du bus CAN à TimescaleDB via AWS S3 et Python. Des vues matérialisées SQL ont réduit le chargement du tableau de bord de trois heures à 30 secondes.</p>
+        <p data-en="When a particle sensor failed, a Random Forest model reconstructed its readings with R² up to 0.96. I used SHAP to explain its predictions to the test engineers.">En cas de panne d’un capteur de particules, un modèle Random Forest reconstituait les mesures avec un R² allant jusqu’à 0,96. J’ai expliqué ses prédictions aux ingénieurs d’essai avec SHAP.</p></div></article>
+      <article><span class="date">07 – 10/2024<br>08/2025</span><h3>Diduenjoy</h3><div><b>Data Labeling &amp; Quality Supervisor · Paris</b>
+        <p data-en="As an intern and later a freelancer, I supervised five interns, ran weekly quality audits and measured precision and recall for production NLP models.">En stage puis en freelance, j’ai encadré cinq stagiaires, mené les audits qualité hebdomadaires et évalué la précision et le rappel des modèles NLP en production.</p></div></article>
+      <article><span class="date">09/2022 – 08/2027</span><h3>ESILV</h3><div><b>Paris La Défense</b>
+        <p data-en="Final year of a CTI-accredited engineering degree in Data and Artificial Intelligence, equivalent to a master’s degree.">Dernière année du diplôme d’ingénieur, majeure Data et Intelligence Artificielle, accrédité par la CTI, niveau master.</p></div></article>
+      <article><span class="date">01 – 06/2025</span><h3>RTU</h3><div><b>Riga Technical University</b><p data-en="Data Science and AI exchange semester in Latvia, taught entirely in English.">Semestre d’échange en Data Science et IA en Lettonie, intégralement en anglais.</p></div></article>
+    </div>
+    <h3 data-en="Skills">Compétences</h3>
+    <dl>
+      <dt data-en="Programming">Langages</dt><dd>Python, SQL, JavaScript, Java, Rust, CQL, Cypher</dd>
+      <dt>Data</dt><dd>PostgreSQL, TimescaleDB, DuckDB, dbt, Parquet, Cassandra, Neo4j, Spark</dd>
+      <dt data-en="ML &amp; AI">ML &amp; IA</dt><dd>scikit-learn, PyTorch, Hugging Face, BERT, LLM, RAG, SHAP</dd>
+      <dt>Cloud &amp; MLOps</dt><dd>Docker, GitHub Actions, AWS, FastAPI, MLflow, Nginx, Grafana, Linux</dd>
+      <dt data-en="Languages">Langues</dt><dd data-en="Native French · English C1 (TOEFL ITP 633/677) · German A2">Français natif · Anglais C1 (TOEFL ITP 633/677) · Allemand A2</dd>
+      <dt>Certifications</dt><dd>Scrum &amp; Agile methods · IBM Data Fundamentals</dd>
+    </dl>
+  </section>
+</main>
+<footer id="contact"><div class="wrap block">
+  <h2>Contact</h2>
+  <p data-en="Paris region · End-of-studies internship at Aubay (Data Quality Challenge, Feb – Aug 2027).">Région parisienne · Stage de fin d’études chez Aubay (Data Quality Challenge, fév. – août 2027).</p>
+  <a class="email" href="mailto:clement.vurpillot@gmail.com">clement.vurpillot@gmail.com</a>
+  <div class="actions">
+    <a href="https://www.linkedin.com/in/clement-vurpillot/">LinkedIn <svg aria-hidden="true"><use href="#out"/></svg></a>
+    <a href="https://github.com/Oradixx">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+    <a href="../Clement_Vurpillot_CV.pdf"><span data-en="Résumé PDF">CV PDF</span> <svg aria-hidden="true"><use href="#out"/></svg></a>
+    <a href="#top"><span data-en="Top">Haut</span> <svg aria-hidden="true"><use href="#down"/></svg></a>
+  </div>
+</div></footer>
+</body>
+</html>

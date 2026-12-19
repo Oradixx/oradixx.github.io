@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="expect" href="#main" blocking="render">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clément Vurpillot, data and AI engineering student (interactive version)</title>
 <meta name="description" content="Interactive version of Clément Vurpillot's portfolio. Final-year data and AI engineering student at ESILV, Paris, looking for a 6-month internship or VIE from February 2027.">
@@ -44,12 +45,12 @@
   }
 
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 96px; accent-color: var(--cobalt); }
+  html { scroll-behavior: smooth; --strip-offset: 96px; accent-color: var(--cobalt); }
   body {
     margin: 0; color: var(--ink); font: 400 1.0625rem/1.6 var(--body); -webkit-font-smoothing: antialiased;
     background-color: var(--paper);
     background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 28px 28px; overflow-x: hidden;
+    background-size: 28px 28px; overflow-x: clip;
   }
   ::selection { background: var(--sun); color: var(--on); }
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
@@ -58,7 +59,7 @@
   a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 6px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .skip { position: absolute; left: -9999px; }
-  .skip:focus { left: 16px; top: 8px; z-index: 60; padding: 6px 10px; background: var(--card); }
+  .skip:focus { left: 16px; top: calc(var(--strip-height, 0px) + 8px); z-index: 60; padding: 6px 10px; background: var(--card); }
   h1, h2, h3, h4 { font-family: var(--display); font-weight: 800; margin: 0; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
   h2 { font-size: clamp(2.5rem, 6.5vw, 4.75rem); margin-bottom: 32px; }
   h3 { font-size: 1.625rem; line-height: 1.12; }
@@ -73,25 +74,23 @@
   .meta { color: var(--muted); font-size: .9375rem; }
 
   /* ---------- dock: the highlight slides to the link under the pointer, and rests on the section in view ---------- */
-  .dock { position: fixed; z-index: 40; top: 14px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 6px; max-width: calc(100vw - 16px);
+  .dock { position: fixed; z-index: 40; top: calc(var(--strip-height, 0px) + 14px); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 6px; max-width: calc(100vw - 16px);
     background: var(--card); border: 2.5px solid var(--edge); border-radius: 999px; box-shadow: var(--sh-s); }
   .dock ul { position: relative; display: flex; margin: 0; padding: 0; list-style: none; }
   .dock li { margin: 0; }
   .dock a { position: relative; z-index: 1; display: block; padding: 7px 13px; border-radius: 999px; font-weight: 600; font-size: .9375rem; text-decoration: none; white-space: nowrap; transition: color .15s; }
   .dock .blob { position: absolute; z-index: 0; top: 0; bottom: 0; left: 0; width: 0; border-radius: 999px; background: var(--sun); transition: left .35s cubic-bezier(.3, 1.4, .5, 1), width .35s cubic-bezier(.3, 1.4, .5, 1), opacity .2s; opacity: 0; }
   .dock a.on { color: var(--on); }
-  .dock .other { padding: 7px 13px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: .875rem; }
   .tog { position: relative; width: 38px; height: 38px; flex: none; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
   .tog i { position: absolute; inset: 9px; border-radius: 50%; background: var(--sun); box-shadow: inset 0 0 0 2.5px var(--edge); transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); }
   .tog i::after { content: ""; position: absolute; top: -5px; right: -5px; width: 16px; height: 16px; border-radius: 50%; background: var(--card); transform: scale(0); transition: transform .35s; }
   :root[data-theme="dark"] .tog i { transform: rotate(-40deg); background: var(--violet); }
   :root[data-theme="dark"] .tog i::after { transform: scale(1); }
   @media (max-width: 720px) { .dock li.wide { display: none; } .dock a { padding: 7px 10px; } }
-  @media (max-width: 1000px) { .dock .other span { display: none; } }
-  @media (max-width: 480px) { .dock .other { padding: 6px 8px; font-size: .8125rem; } .dock .tog { width: 30px; height: 30px; } .dock .tog i { inset: 6px; } .dock ul a { padding: 7px 6px; font-size: .8125rem; } .dock { gap: 3px; padding: 5px; } }
+  @media (max-width: 480px) { .dock .tog { width: 30px; height: 30px; } .dock .tog i { inset: 6px; } .dock ul a { padding: 7px 6px; font-size: .8125rem; } .dock { gap: 3px; padding: 5px; } }
 
   /* ---------- hero: the name is drawn in dots that avoid the pointer ---------- */
-  .hero { position: relative; padding-top: 120px; }
+  .hero { position: relative; padding-top: 112px; }
   .name-box { position: relative; }
   .name { font-size: clamp(3.5rem, 10.4vw, 8.75rem); line-height: .95; white-space: nowrap; letter-spacing: 0; letter-spacing: -.035em; }
   .name span { display: inline-block; }
@@ -279,9 +278,12 @@
     .dotp .t i { left: var(--p); } .bars2 .t i { transform: none; }
   }
 </style>
+<link rel="stylesheet" href="assets/style-strip.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<style-strip current="interactive"></style-strip>
+<script src="assets/style-strip.js"></script>
 
 <nav class="dock" aria-label="Main">
   <ul id="dockList">
@@ -293,8 +295,6 @@
     <li class="blob" aria-hidden="true"></li>
   </ul>
   <button class="tog" id="themeBtn" type="button" aria-label="Switch theme"><i></i></button>
-  <a class="other" href="./?v=simple">Simple<span> version</span></a>
-  <a class="other" href="react/">React<span> version</span></a>
 </nav>
 
 <main id="main">
@@ -612,11 +612,12 @@
     <h2 id="contact-h">Let's talk</h2>
     <p>I'm looking for a 6-month internship or a VIE from February 2027, in data engineering, MLOps, machine learning, AI engineering or data science. LinkedIn is the quickest way to reach me.</p>
     <p class="btns">
+      <a class="btn" href="mailto:clement.vurpillot@gmail.com">Email me</a>
       <a class="btn y" href="https://www.linkedin.com/in/clement-vurpillot/">Message me on LinkedIn</a>
       <a class="btn" href="Clement_Vurpillot_CV.pdf" download data-pop="PDF!">CV (PDF, one page)</a>
       <a class="btn" href="https://github.com/Oradixx">GitHub</a>
     </p>
-    <p class="fine">Last updated on 13 November 2026. Hosted on GitHub Pages. Prefer plain text and figures? <a href="./?v=simple">Read the simple version</a>, or try the <a href="react/">React version</a>.</p>
+    <p class="fine">Last updated on 13 November 2026. See the <a href="./">editorial portfolio</a> or explore <a href="showcase/">Marée</a>.</p>
   </div>
 </footer>
 
