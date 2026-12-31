@@ -499,13 +499,13 @@ dd,
   margin-top: 1.3cqw;
 }
 .bar:nth-child(2)::after {
-  width: 41.43%;
+  width: 24.41%;
 }
 .bar.mine {
   color: var(--blue);
 }
 .mine::after {
-  width: 53.43%;
+  width: 34.07%;
   background: var(--blue);
 }
 .type-art {
