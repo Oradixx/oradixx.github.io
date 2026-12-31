@@ -378,22 +378,26 @@ export default function App() {
 
   return (
     <PlonkProvider personality={look} locale="en-GB" className="app" toastPlacement="bottom-end">
-      <header className="mx-auto flex w-full max-w-[1240px] flex-wrap items-end justify-between gap-x-8 gap-y-4 px-4 pb-5 pt-6 sm:px-8">
-        <div>
+      <header className="mx-auto grid w-full max-w-[1240px] items-start gap-x-8 gap-y-4 px-4 pb-5 pt-6 sm:px-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:grid-rows-[auto_1fr]">
+        <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-2 lg:col-start-2 lg:row-start-1 lg:justify-self-end" role="group" aria-label="Style of the page">
+          <span className="h-5 w-11 shrink-0 text-sm leading-5 text-dim">Style</span>
+          <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
+            {PERSONALITY_NAMES.map((p) => (
+              <Button key={p} size="sm" variant={p === look ? "primary" : "ghost"} aria-pressed={p === look} className="w-full px-0 text-xs sm:w-24 sm:text-sm" onPress={() => { setLook(p); if (p !== look) award("look"); }}>
+                {LOOKS[p]}
+              </Button>
+            ))}
+          </div>
+        </div>
+        <div className="min-w-0 lg:col-start-1 lg:row-start-1 lg:row-span-2">
           <ScrambleText as="h1" className="display m-0 text-[clamp(2.2rem,6vw,4rem)]">Clément Vurpillot</ScrambleText>
           <p className="m-0 mt-1 max-w-xl text-dim">Final-year data and AI engineering student at ESILV, Paris. Open to a 6-month internship or VIE from February 2027.</p>
         </div>
-        <div className="flex flex-col items-start gap-3 lg:items-end">
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Style of the page">
-            <span className="text-sm text-dim">Style</span>
-            {PERSONALITY_NAMES.map((p) => <Button key={p} size="sm" variant={p === look ? "primary" : "ghost"} aria-pressed={p === look} onPress={() => { setLook(p); if (p !== look) award("look"); }}>{LOOKS[p]}</Button>)}
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Badge variant="accent" className="num">{score} of {stickers.length} stickers</Badge>
-            <span onClickCapture={() => award("search")}><CommandPaletteTrigger>Search</CommandPaletteTrigger></span>
-            <a className="text-sm" href={links.simple}>Simple version</a>
-            <a className="text-sm" href={links.interactive}>Interactive version</a>
-          </div>
+        <div className="flex flex-wrap items-center gap-3 lg:col-start-2 lg:row-start-2 lg:justify-end">
+          <Badge variant="accent" className="num">{score} of {stickers.length} stickers</Badge>
+          <span onClickCapture={() => award("search")}><CommandPaletteTrigger>Search</CommandPaletteTrigger></span>
+          <a className="text-sm" href={links.simple}>Simple version</a>
+          <a className="text-sm" href={links.interactive}>Interactive version</a>
         </div>
       </header>
 

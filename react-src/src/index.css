@@ -21,6 +21,7 @@
   --amber: var(--plonk-color-primary); --teal: var(--plonk-color-ink); --dim: var(--plonk-color-ink-muted); --glow: var(--plonk-color-sunken);
 }
 
+html { scrollbar-gutter: stable; }
 body { margin: 0; transition: background-color .3s; }
 .app { min-height: 100vh; background: var(--plonk-color-canvas); color: var(--plonk-color-ink); font-family: var(--plonk-font-body); font-size: 1.0625rem; line-height: 1.55; }
 .display { font-family: var(--plonk-font-display); text-transform: var(--plonk-font-display-case, none); letter-spacing: var(--plonk-font-display-tracking, normal); line-height: 1.02; }
