@@ -35,6 +35,8 @@ body {
 [hidden],
 html[lang="fr"] span[lang="en"],
 html[lang="en"] span[lang="fr"],
+html[lang="fr"] .routing-map [lang="en"],
+html[lang="en"] .routing-map [lang="fr"],
 .symbols {
   display: none !important;
 }
@@ -430,7 +432,13 @@ h4 {
   overflow: hidden;
   container-type: inline-size;
 }
-.art img {
+.routing-map {
+  background: #e2ebff;
+  fill: var(--ink);
+  font: 500 23px var(--mono);
+}
+.art img,
+.routing-map {
   display: block;
   width: 100%;
   height: auto;

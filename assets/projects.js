@@ -31,6 +31,14 @@ export const projects = [
     "A macOS menu bar app for AI quotas, budget and project tasks.",
   ],
   [
+    "sluice",
+    1,
+    "React,TypeScript,WebGL2,GitHub Actions",
+    "Simulateur de routage pour agents de programmation. Il montre quel modèle prend le relais quand un quota est épuisé.",
+    "A routing simulator for coding agents that shows which model takes over when a quota runs out.",
+    "https://oradixx.github.io/sluice/",
+  ],
+  [
     "LoL-ratings",
     0,
     "Python,pandas,SciPy,scikit-learn,GitHub Actions",

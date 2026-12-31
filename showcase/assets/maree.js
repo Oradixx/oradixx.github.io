@@ -164,10 +164,10 @@ function factory() {
   const paths = [
     [
       [
-        t("Estimation", "Estimate"),
+        t("Qualification", "Assessment"),
         t(
-          "L’orchestrateur estime la taille totale du changement avant de modifier les fichiers. Ici, la tâche dépasse 50 lignes.",
-          "The orchestrator estimates the full change before editing files. This task exceeds 50 lines.",
+          "La tâche modifie un script de sauvegarde qui supprime les anciennes copies. Le risque de perte de données rend ce changement critique.",
+          "The task changes a backup script that deletes old copies. A mistake could lose data, so the change is critical.",
         ),
       ],
       [
@@ -180,8 +180,8 @@ function factory() {
       [
         t("Relecture croisée", "Cross-review"),
         t(
-          "Un modèle d’une autre famille relit le changement. Je traite les remarques avant publication.",
-          "A model from another family reviews the change. I address its findings before publishing.",
+          "Un modèle d’une autre famille vérifie que le script conserve la dernière sauvegarde valide. Je corrige les erreurs avant d’intégrer le changement.",
+          "A model from another family checks that the script keeps the last valid backup. I fix any issues before merging the change.",
         ),
       ],
     ],

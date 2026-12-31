@@ -11,7 +11,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 Ouvrir [la page locale](http://127.0.0.1:8000/). Le navigateur charge les modules JavaScript par HTTP.
 
 - [index.html](index.html) contient le profil, la sélection de projets, le schéma de la Software Factory et les coordonnées.
-- [assets/projects.js](assets/projects.js) contient les descriptions bilingues, les catégories, les technologies et les liens des 21 projets publics recensés le 19 décembre 2026, dont Chip Advisor.
+- [assets/projects.js](assets/projects.js) contient les descriptions bilingues, les catégories, les technologies et les liens des 22 projets publics recensés le 31 décembre 2026, dont Chip Advisor.
 - [assets/site.js](assets/site.js) gère la langue, le catalogue, la navigation et la visualisation des mesures et prévisions horaires de France Grid Forecast du 11 au 24 octobre 2026. La langue choisie est mémorisée dans le navigateur.
 - [assets/site.css](assets/site.css) définit la mise en page. Les polices Manrope et IBM Plex Mono sont servies localement, avec leurs licences dans [assets/fonts](assets/fonts/).
 

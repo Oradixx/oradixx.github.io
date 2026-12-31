@@ -81,7 +81,7 @@
   <section class="wrap block" id="projects">
     <div class="section-title">
       <h2><sup>01</sup><span lang="fr">Projets choisis</span><span lang="en">Selected work</span></h2>
-      <a class="text-link" href="#catalog"><span lang="fr">Tous les projets (21)</span><span lang="en">All projects (21)</span> <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+      <a class="text-link" href="#catalog"><span lang="fr">Tous les projets (22)</span><span lang="en">All projects (22)</span> <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
     </div>
     <article class="feature">
       <div class="art"><img src="assets/playbook.svg" width="560" height="350" alt=""></div>
@@ -123,6 +123,29 @@
         <div class="actions"><a href="https://github.com/Oradixx/insurance-reviews-nlp">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
       </div>
     </article>
+    <article class="feature">
+      <div class="art" aria-hidden="true">
+        <svg class="routing-map" viewBox="0 0 560 350">
+          <path d="M75 175H158C250 175 232 87 330 87H467" fill="none" stroke="var(--muted)" stroke-width="4" stroke-dasharray="9 8"/>
+          <g fill="none" stroke="var(--blue)" stroke-width="8">
+            <path d="M75 175H158C250 175 232 263 330 263H467"/>
+            <path d="m434 244 21 19-21 19"/>
+            <circle cx="75" cy="175" r="13" fill="var(--paper)"/>
+            <circle cx="481" cy="263" r="13" fill="var(--blue)"/>
+          </g>
+          <path d="m469 75 24 24m0-24-24 24" stroke="var(--ink)" stroke-width="6"/>
+          <g lang="fr"><text x="44" y="140">Tâche</text><text x="480" y="55" text-anchor="end">Quota épuisé</text><text x="480" y="196" text-anchor="end" fill="var(--blue)">Modèle de secours</text></g>
+          <g lang="en"><text x="44" y="140">Task</text><text x="480" y="55" text-anchor="end">Quota exhausted</text><text x="480" y="196" text-anchor="end" fill="var(--blue)">Fallback model</text></g>
+        </svg>
+      </div>
+      <div class="copy">
+        <p class="mono"><span lang="fr">Agents IA · Simulation</span><span lang="en">AI agents · Simulation</span></p>
+        <h3>Sluice</h3>
+        <p><span lang="fr">Quel modèle prend le relais quand un quota est épuisé ? J’ai créé Sluice pour simuler la répartition des tâches entre les modèles accessibles par abonnement, par API ou en local. On peut suivre une tâche jusqu’à sa relecture, puis exporter le plan. La simulation se déroule dans le navigateur, sans appeler de modèle.</span><span lang="en">Which model takes over when a quota runs out? I built Sluice to simulate how a coding agent distributes work across subscriptions, APIs and local models. You can follow a task through review and export the plan. The simulation runs in your browser without calling any models.</span></p>
+        <p class="stack">React · TypeScript · WebGL2 · GitHub Actions</p>
+        <div class="actions"><a href="https://oradixx.github.io/sluice/"><span lang="fr">Simuler une tâche</span><span lang="en">Simulate a task</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://github.com/Oradixx/sluice">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </div>
+    </article>
     <div id="catalog">
       <h3><span lang="fr">Index des projets</span><span lang="en">Project index</span></h3>
       <div class="filters">
@@ -133,7 +156,7 @@
       </div>
       <p class="mono" role="status" id="count"></p>
       <div id="results"></div>
-      <button type="button" class="btn" id="more" aria-controls="results"><span lang="fr">Afficher les 21 projets</span><span lang="en">Show all 21 projects</span> <svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+      <button type="button" class="btn" id="more" aria-controls="results"><span lang="fr">Afficher les 22 projets</span><span lang="en">Show all 22 projects</span> <svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
       <noscript><a href="https://github.com/Oradixx"><span lang="fr">Voir les dépôts sur GitHub</span><span lang="en">Browse repositories on GitHub</span></a></noscript>
     </div>
   </section>
@@ -233,13 +256,13 @@
     </figure>
 
     <div class="policies">
-      <div><h4><span lang="fr">Routage</span><span lang="en">Routing</span></h4><p><span lang="fr">Avant de modifier le code, l’orchestrateur estime la taille du changement. Au-delà d’environ 50 lignes, il délègue. Pour ces changements, sauf tâches mécaniques déjà testées, et avant toute publication, une autre famille de modèles relit le travail.</span><span lang="en">The orchestrator estimates the change before editing and delegates above roughly 50 lines. Changes above that size, except tested mechanical work, and anything bound for publication are reviewed by another model family.</span></p></div>
+      <div><h4><span lang="fr">Routage</span><span lang="en">Routing</span></h4><p><span lang="fr">Je répartis les tâches selon leur nature et leur complexité. Je réserve la relecture par une autre famille de modèles aux demandes explicites et aux changements critiques liés à la sécurité, au risque de perte de données, aux sauvegardes, aux accès concurrents ou à une mise en ligne publique.</span><span lang="en">I route tasks by type and complexity. I use a second model family for reviews on explicit request or for critical changes involving security, risk of data loss, backups, concurrency or public releases.</span></p></div>
       <div><h4><span lang="fr">Exécution locale</span><span lang="en">Local execution</span></h4><p><span lang="fr">Quand le travail doit rester sur le Mac, je lance directement qwen4 ou mflux, sans passer par le cloud. Le bac à sable sandbox-exec bloque le réseau. La VM Linux n’héberge aucun modèle local.</span><span lang="en">For work that must stay on the Mac, I launch qwen4 or mflux directly. The sandbox-exec sandbox blocks network access. The Linux VM hosts no local models.</span></p></div>
       <div><h4><span lang="fr">Confidentialité</span><span lang="en">Privacy</span></h4><p><span lang="fr">Je réserve les données protégées aux fournisseurs de confiance. Pour du contenu ordinaire, les modèles hors liste tournent dans une instance OpenCode isolée, sans accès à T3, au Trousseau ou à mon dossier personnel.</span><span lang="en">Protected data goes only to trusted providers. For ordinary content, models outside that list run in a separate OpenCode instance with no access to T3, Keychain or my home directory.</span></p></div>
     </div>
     <details class="routing">
-      <summary><span lang="fr">Comment je choisis les modèles</span><span lang="en">How I choose models</span></summary>
-      <p><span lang="fr">Dans T3 Code, gemini-4-neon orchestre les tâches. Je change de fournisseur en cas de refus de quota, dans un nouveau fil.</span><span lang="en">In T3 Code, gemini-4-neon orchestrates tasks. If a provider rejects a request due to quota, I switch providers in a new thread.</span></p>
+      <summary><span lang="fr">Exemple de routage de décembre 2026</span><span lang="en">A routing example from December 2026</span></summary>
+      <p><span lang="fr">Dans cet exemple, gemini-4-neon répartit les tâches dans T3 Code. Si un quota est épuisé, un autre fournisseur prend le relais dans un nouveau fil.</span><span lang="en">In this example, gemini-4-neon routes tasks in T3 Code. When a quota runs out, another provider takes over in a new thread.</span></p>
       <dl>
         <dt><span lang="fr">Recherche</span><span lang="en">Research</span></dt><dd>gemini-4-hydrogen → claude-haiku-5-5 → opencode/hy4-flash-free</dd>
         <dt><span lang="fr">Code courant</span><span lang="en">Routine code</span></dt><dd>claude-sonnet-5-5 ⇄ gpt-6.2-sol</dd>
@@ -247,7 +270,7 @@
         <dt>Design</dt><dd>gpt-6.3-astra → claude-opus-5-5</dd>
         <dt>Architecture</dt><dd>claude-opus-5-5 → gpt-6.3-astra</dd>
         <dt><span lang="fr">Tâches mécaniques</span><span lang="en">Mechanical tasks</span></dt><dd>opencode/deepseek-v4.1-flash-free → zai-glm-5-3-flash-vibe-free</dd>
-        <dt><span lang="fr">Relecture</span><span lang="en">Review</span></dt><dd><span lang="fr">Famille différente de celle de l’auteur, par exemple Claude pour du code OpenAI.</span><span lang="en">A different family from the author’s, such as Claude for OpenAI code.</span></dd>
+        <dt><span lang="fr">Relecture</span><span lang="en">Review</span></dt><dd><span lang="fr">Sur changement critique ou demande explicite, par une famille différente de celle de l’auteur, par exemple Claude pour du code OpenAI.</span><span lang="en">For critical changes or on explicit request, by a different family from the author’s, such as Claude for OpenAI code.</span></dd>
       </dl>
     </details>
   </section>
